@@ -31,7 +31,7 @@ export function OmniNavbar() {
           {/* Logo */}
           <a href="#hero" className="flex items-center">
             <img
-              src="/omnituum-text-only-transparent.png"
+              src="/omnituum-wordmark.png"
               alt="Omnituum"
               className="h-3 md:h-5 w-auto"
             />

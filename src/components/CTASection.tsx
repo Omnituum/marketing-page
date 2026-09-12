@@ -51,7 +51,7 @@ export function CTASection() {
         </div>
 
         <p className="text-gray-500 mt-10">
-          Already running in production on the Loggie platform.
+          Already integrated in the Loggie platform.
         </p>
       </div>
     </section>

@@ -12,7 +12,7 @@ export function OmniFooter() {
           <div className="md:col-span-2">
             <div className="mb-4">
               <img
-                src="/omnituum-with-tag-line-footer.png"
+                src="/omnituum-footer-logo.png"
                 alt="Omnituum"
                 className="h-11 w-auto"
               />
