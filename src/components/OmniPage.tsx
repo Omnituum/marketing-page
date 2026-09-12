@@ -1,7 +1,10 @@
 import { useEffect } from 'react';
 import { OmniNavbar } from './OmniNavbar';
 import { OmniHero } from './OmniHero';
+import { PromisesSection } from './PromisesSection';
 import { ThreatSection } from './ThreatSection';
+import { UseCasesSection } from './UseCasesSection';
+import { ProofInProductionSection } from './ProofInProductionSection';
 import { SolutionSection } from './SolutionSection';
 import { SubstrateSection } from './SubstrateSection';
 import { WhySection } from './WhySection';
@@ -32,15 +35,27 @@ export default function OmniPage() {
       <div className="min-h-screen bg-omni-black text-white overflow-x-hidden">
         <OmniNavbar />
         <main>
+          {/* Problem and benefit first. A security architect needs to know
+              which budget line this comes out of before any lattice appears. */}
           <OmniHero />
+          <PromisesSection />
           <ThreatSection />
-          <SolutionSection />
-          <SubstrateSection />
+          <UseCasesSection />
           <WhySection />
+
+          {/* Then how it works. */}
+          <SolutionSection />
           <TechSection />
           <HowItWorksSection />
           <FeaturesSection />
           <EcosystemSection />
+          <ProofInProductionSection />
+
+          {/* Then the boundaries. "What Omnituum is and isn't" is excellent
+              expectation-setting and poor acquisition — it used to run fourth,
+              telling a prospect six things we are not before they knew why they
+              needed us. It belongs with the trust material. */}
+          <SubstrateSection />
           <TrustSection />
           <DevSection />
           <PilotSection />

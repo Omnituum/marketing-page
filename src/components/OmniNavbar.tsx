@@ -15,11 +15,11 @@ export function OmniNavbar() {
 
   const navLinks = [
     { label: 'Home', href: '#hero' },
-    { label: 'Threats', href: '#threats' },
-    { label: 'Technology', href: '#technology' },
-    { label: 'How It Works', href: '#how-it-works' },
+    { label: 'The problem', href: '#threats' },
+    { label: 'Where it fits', href: '#use-cases' },
+    { label: 'Architecture', href: '#technology' },
     { label: 'Ecosystem', href: '#ecosystem' },
-    { label: 'Security', href: '#trust' },
+    { label: 'In use', href: '#in-use' },
   ];
 
   return (
@@ -57,7 +57,7 @@ export function OmniNavbar() {
               className="px-6 py-2.5 bg-omni-violet hover:bg-omni-violet/80
                          text-white font-medium rounded-lg transition-all"
             >
-              Request Access
+              Plan a pilot
             </button>
           </div>
 
@@ -93,7 +93,7 @@ export function OmniNavbar() {
               className="block w-full text-center px-6 py-3 bg-omni-violet hover:bg-omni-violet/80
                          text-white font-medium rounded-lg transition-all mt-4"
             >
-              Request Access
+              Plan a pilot
             </button>
           </div>
         </div>

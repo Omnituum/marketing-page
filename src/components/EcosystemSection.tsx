@@ -79,11 +79,12 @@ export function EcosystemSection() {
         <div className="omni-section-header">
           <span className="omni-eyebrow">Ecosystem</span>
           <h2 className="omni-section-title">
-            One substrate, many layers
+            One reviewed layer, not six in-house versions
           </h2>
           <p className="omni-section-subtitle">
-            A family of packages built on the same hybrid core — from browser identities to
-            server-side transport, storage, and attestation.
+            A family of packages built on the same hybrid core and the same envelope formats — from
+            browser identities to server-side transport, storage and attestation. The point is that
+            your teams should not each be inventing an incompatible answer to the same problem.
           </p>
         </div>
 

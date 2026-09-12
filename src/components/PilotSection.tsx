@@ -31,7 +31,7 @@ export function PilotSection() {
             Limited Availability
           </span>
           <h2 className="omni-section-title">
-            Request Pilot Access
+            Plan a post-quantum pilot
           </h2>
           <p className="omni-section-subtitle">
             Omnituum is currently available through select pilot partnerships. We work with teams

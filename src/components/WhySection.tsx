@@ -15,16 +15,25 @@ export function WhySection() {
       <div className="relative z-10 omni-container omni-container-narrow">
         {/* Section header - tighter spacing for continuation flow */}
         <div className="text-center mb-10 md:mb-12">
-          <span className="omni-eyebrow">Philosophy</span>
+          <span className="omni-eyebrow">Why this is hard</span>
           <h2 className="omni-section-title">
-            Why Omnituum exists
+            The hard part isn&apos;t choosing an algorithm
           </h2>
+          <p className="omni-section-subtitle">
+            NIST standardized the algorithms. The difficult part is getting them safely into real
+            products — how keys are created, how classical and post-quantum secrets are combined,
+            how envelopes migrate, how browsers and servers interoperate, and how systems are
+            upgraded without stranding the data already encrypted under the old scheme.
+          </p>
         </div>
 
         {/* Main explanation - constrained line length */}
         <div className="omni-card omni-card-interactive rounded-xl p-8 md:p-10 mb-10">
           <div className="omni-prose">
             <p className="text-gray-300 leading-relaxed">
+              <span className="text-white font-medium">
+                Omnituum turns those problems into one reusable layer.
+              </span>{' '}
               The post-quantum transition is failing less because of algorithms and more because of
               composition: cryptography is too often tangled with protocols, products, and infrastructure
               decisions.
