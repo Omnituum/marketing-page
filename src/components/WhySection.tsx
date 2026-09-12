@@ -17,7 +17,7 @@ export function WhySection() {
         <div className="text-center mb-10 md:mb-12">
           <span className="omni-eyebrow">Philosophy</span>
           <h2 className="omni-section-title">
-            Why Omni exists
+            Why Omnituum exists
           </h2>
         </div>
 
@@ -30,7 +30,7 @@ export function WhySection() {
               decisions.
             </p>
             <p className="text-gray-300 leading-relaxed">
-              Omni exists to isolate the cryptographic layer, make it auditable and verifiable,
+              Omnituum exists to isolate the cryptographic layer, make it auditable and verifiable,
               and allow higher-level systems to evolve without re-implementing or re-trusting primitives.
             </p>
             <p className="text-gray-400 leading-relaxed">
@@ -51,7 +51,7 @@ export function WhySection() {
                 key lifecycle, identity continuity, envelope composition, and verification across decades.
               </p>
               <p className="text-gray-300 leading-relaxed">
-                Omni exists to define how post-quantum cryptography is safely composed, verified, and
+                Omnituum exists to define how post-quantum cryptography is safely composed, verified, and
                 operationalized in real systems — not just implemented.
               </p>
             </div>

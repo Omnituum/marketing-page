@@ -5,7 +5,7 @@ const pilotBenefits = [
   {
     icon: Shield,
     title: 'Enterprise Integration',
-    description: 'Direct support for integrating Omni into your security infrastructure.',
+    description: 'Direct support for integrating Omnituum into your security infrastructure.',
   },
   {
     icon: Building2,
@@ -34,7 +34,7 @@ export function PilotSection() {
             Request Pilot Access
           </h2>
           <p className="omni-section-subtitle">
-            Omni is currently available through select pilot partnerships. We work with teams
+            Omnituum is currently available through select pilot partnerships. We work with teams
             who need long-term cryptographic security for sensitive systems, communications, and data.
           </p>
         </div>

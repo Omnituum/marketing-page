@@ -63,8 +63,8 @@ export const CONTACT_CONFIG = {
 // Pre-built email templates
 export const EMAIL_TEMPLATES = {
   pilotRequest: {
-    subject: 'Omni Pilot Access Request',
-    body: `Hi Omni team,
+    subject: 'Omnituum Pilot Access Request',
+    body: `Hi Omnituum team,
 
 I'd like to request pilot access for post-quantum security evaluation.
 
@@ -75,7 +75,7 @@ Timeline:
 Thanks,`,
   },
   evaluationCall: {
-    subject: 'Omni Pilot Evaluation Call Request',
+    subject: 'Omnituum Pilot Evaluation Call Request',
     body: `I'd like to schedule a 20-minute evaluation call to discuss:
 
 - Target Environment:

@@ -9,7 +9,7 @@ const features = [
   {
     icon: Globe,
     title: 'Browser Native',
-    description: 'Pure JavaScript implementation. Works in any modern browser without plugins.',
+    description: 'Pure JavaScript. Runs in any modern browser served over HTTPS or localhost — the vault and file APIs require a secure context.',
   },
   {
     icon: Layers,
@@ -18,8 +18,8 @@ const features = [
   },
   {
     icon: Code,
-    title: 'Open Source',
-    description: 'Fully auditable codebase. No black boxes, no hidden backdoors.',
+    title: 'Open Core',
+    description: 'The core substrate and envelope formats are public on GitHub and npm. The server-side and device packages are not published yet.',
   },
 ];
 

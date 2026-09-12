@@ -2,7 +2,7 @@ import { Check, X, Layers } from 'lucide-react';
 
 const isItems = [
   'A cryptographic security layer (not an app, not a network)',
-  'Focused on post-quantum-safe encryption primitives',
+  'Focused on post-quantum encryption primitives',
   'Designed for browser-native and embedded environments',
   'Built for long-lived systems (10-30 year horizons)',
 ];
@@ -32,7 +32,7 @@ const boundaryLayers = [
     weight: 'medium'
   },
   {
-    label: 'Omni',
+    label: 'Omnituum',
     sublabel: '(cryptographic security layer)',
     color: 'text-omni-violet',
     highlight: true,
@@ -58,23 +58,23 @@ export function SubstrateSection() {
         <div className="omni-section-header">
           <span className="omni-eyebrow">Scope &amp; Boundaries</span>
           <h2 className="omni-section-title">
-            What Omni is (and isn&apos;t)
+            What Omnituum is (and isn&apos;t)
           </h2>
           <p className="omni-section-subtitle">
-            Omni provides cryptographic primitives. Products, workflows, governance, and
+            Omnituum provides cryptographic primitives. Products, workflows, governance, and
             deployments are intentionally layered above it.
           </p>
         </div>
 
         {/* Is / Is Not grid with equal visual weight */}
         <div className="omni-card-grid omni-card-grid-2 mb-16">
-          {/* What Omni IS */}
+          {/* What Omnituum IS */}
           <div className="omni-card omni-card-interactive rounded-xl p-7">
             <div className="omni-card-header mb-6">
               <div className="omni-card-icon omni-card-icon-round bg-green-500/15 border border-green-500/30">
                 <Check className="w-4 h-4 text-green-400" />
               </div>
-              <h3 className="omni-card-title mb-0">What Omni Is</h3>
+              <h3 className="omni-card-title mb-0">What Omnituum Is</h3>
             </div>
             <ul className="omni-list">
               {isItems.map((item, index) => (
@@ -86,13 +86,13 @@ export function SubstrateSection() {
             </ul>
           </div>
 
-          {/* What Omni IS NOT */}
+          {/* What Omnituum IS NOT */}
           <div className="omni-card omni-card-interactive rounded-xl p-7">
             <div className="omni-card-header mb-6">
               <div className="omni-card-icon omni-card-icon-round bg-red-500/15 border border-red-500/30">
                 <X className="w-4 h-4 text-red-400" />
               </div>
-              <h3 className="omni-card-title mb-0">What Omni Is Not</h3>
+              <h3 className="omni-card-title mb-0">What Omnituum Is Not</h3>
             </div>
             <ul className="omni-list">
               {isNotItems.map((item, index) => (
@@ -140,11 +140,11 @@ export function SubstrateSection() {
         {/* Clarifying explanation */}
         <div className="max-w-3xl mx-auto text-center space-y-5">
           <p className="text-gray-300 text-lg leading-relaxed">
-            <span className="text-omni-violet font-medium">Omni is the cryptographic substrate.</span>{' '}
+            <span className="text-omni-violet font-medium">Omnituum is the cryptographic substrate.</span>{' '}
             Loggie is a system built on top of it for durable identity, messaging, and verification.
           </p>
           <p className="text-gray-500">
-            Loggie is where composition, governance, and meaning live. Omni deliberately stops at cryptography.
+            Loggie is where composition, governance, and meaning live. Omnituum deliberately stops at cryptography.
           </p>
         </div>
       </div>

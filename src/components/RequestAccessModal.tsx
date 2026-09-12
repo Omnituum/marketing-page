@@ -12,7 +12,7 @@ const pilotBenefits = [
   {
     icon: Shield,
     title: 'Enterprise Integration',
-    description: 'Direct support for integrating Omni into your security infrastructure.',
+    description: 'Direct support for integrating Omnituum into your security infrastructure.',
   },
   {
     icon: Building2,
@@ -131,7 +131,7 @@ export function RequestAccessModal({ isOpen, onClose }: RequestAccessModalProps)
         {/* Scrollable content */}
         <div className="flex-1 overflow-y-auto p-5 sm:p-6">
           <p className="text-gray-400 mb-6">
-            Omni is currently available through select pilot partnerships. We work with teams
+            Omnituum is currently available through select pilot partnerships. We work with teams
             who need long-term cryptographic security for sensitive systems, communications, and data.
           </p>
 

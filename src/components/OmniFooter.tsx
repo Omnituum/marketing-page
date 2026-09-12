@@ -149,7 +149,7 @@ export function OmniFooter() {
         <div className="mb-8 text-center space-y-2">
           <p className="text-gray-600 text-xs max-w-2xl mx-auto">
             Omnituum provides cryptographic software components implementing NIST-standardized algorithms.
-            It is not itself FIPS-certified.
+            It is not itself FIPS-validated, and the library is pre-audit.
           </p>
           <p className="text-gray-600 text-xs max-w-2xl mx-auto">
             Omnituum does not provide custodial services, data hosting, or access to user keys.

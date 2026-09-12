@@ -217,7 +217,7 @@ export function PilotModal({ isOpen, onClose }: PilotModalProps) {
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="text-center sm:text-left">
               <p className="text-gray-400 text-sm">
-                Ready to evaluate Omni for your infrastructure?
+                Ready to evaluate Omnituum for your infrastructure?
               </p>
               <p className="text-gray-500 text-xs mt-1">
                 Schedule a call or send us your requirements

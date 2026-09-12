@@ -13,7 +13,7 @@ const steps = [
   },
   {
     icon: Lock,
-    label: 'Quantum-Safe Payload',
+    label: 'Hybrid-Sealed Payload',
     description: 'Secure against future threats',
   },
 ];
@@ -29,7 +29,7 @@ export function SolutionSection() {
             Hybrid encryption, browser-native
           </h2>
           <p className="omni-section-subtitle">
-            Omni combines classical cryptography with post-quantum algorithms for defense in depth.
+            Omnituum combines classical cryptography with post-quantum algorithms for defense in depth.
           </p>
         </div>
 
@@ -67,7 +67,7 @@ export function SolutionSection() {
           </div>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-0">
             <div className="px-6 py-4 rounded-xl bg-omni-violet/10 border border-omni-violet/20">
-              <span className="text-omni-violet font-medium">Omni Security Layer</span>
+              <span className="text-omni-violet font-medium">Omnituum Security Layer</span>
             </div>
             <div className="hidden sm:block px-4">
               <ArrowRight className="w-5 h-5 text-gray-600" />

@@ -40,12 +40,12 @@ export function OmniHero() {
 
           {/* Subtext - outcome focused */}
           <p className="text-lg sm:text-xl text-gray-300/90 max-w-2xl mx-auto mb-5 leading-relaxed">
-            End-to-end encryption with quantum-resistant keys — no servers, no custody, no compromise.
+            End-to-end encryption with post-quantum keys. Browser identities never leave the device, and server-side keys stay in your infrastructure — Omnituum holds neither.
           </p>
 
           {/* Positioning line - ties to Loggie */}
           <p className="text-sm text-gray-400 mb-12">
-            Omni powers the cryptographic security layer behind the{' '}
+            Omnituum powers the cryptographic security layer behind the{' '}
             <a
               href="https://loggielabs.com"
               className="text-omni-violet hover:text-omni-indigo transition-colors"
@@ -101,7 +101,7 @@ export function OmniHero() {
               npm
             </a>
             <span className="omni-mono text-xs text-gray-400 px-3 py-1.5 rounded-lg bg-omni-dark/50 border border-omni-indigo/15">
-              v0.7.0
+              v0.7.1
             </span>
           </div>
         </div>

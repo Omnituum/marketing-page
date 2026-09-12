@@ -1,11 +1,11 @@
 import { Box, Bluetooth, Database, FileJson, Globe, KeyRound, QrCode } from 'lucide-react';
 
-type PackageStatus = 'npm' | 'Source' | 'Beta' | 'Experimental';
+type PackageStatus = 'npm' | 'Source' | 'In development' | 'Experimental';
 
 const statusStyles: Record<PackageStatus, string> = {
   npm: 'bg-green-500/10 text-green-400 border-green-500/20',
   Source: 'bg-omni-teal/10 text-omni-teal border-omni-teal/20',
-  Beta: 'bg-omni-violet/10 text-omni-violet border-omni-violet/20',
+  'In development': 'bg-omni-violet/10 text-omni-violet border-omni-violet/20',
   Experimental: 'bg-gray-500/10 text-gray-400 border-gray-500/20',
 };
 
@@ -14,6 +14,7 @@ const packages: Array<{
   name: string;
   status: PackageStatus;
   description: string;
+  /** npm page, or the public repository. Omitted when there is nothing to link. */
   href?: string;
 }> = [
   {
@@ -35,7 +36,7 @@ const packages: Array<{
   {
     icon: Globe,
     name: '@omnituum/pqc-web',
-    status: 'Source',
+    status: 'In development',
     description:
       'Encrypted HTTP transport: one hybrid KEM handshake per session, then every response sealed with XChaCha20-Poly1305.',
   },
@@ -45,18 +46,19 @@ const packages: Array<{
     status: 'Source',
     description:
       'Canonical wire formats for the whole stack — envelope schemas, validation, type detection, and migration paths.',
+    href: 'https://github.com/Omnituum/envelope-registry',
   },
   {
     icon: Database,
     name: '@omnituum/pqc-db',
-    status: 'Source',
+    status: 'In development',
     description:
       'Server-side field encryption with hybrid-wrapped keys, plus ML-DSA-signed attestations of encryption posture.',
   },
   {
     icon: Box,
     name: 'omnituum-pqc (Python)',
-    status: 'Beta',
+    status: 'In development',
     description:
       'Server-side ML-DSA-65 signing, verification, and BLAKE3 Merkle proofs for Python backends.',
   },
@@ -123,8 +125,11 @@ export function EcosystemSection() {
 
         <p className="text-gray-500 text-sm text-center mt-10 max-w-2xl mx-auto">
           All packages share the same NIST-standardized primitives and envelope formats.
-          Packages marked &ldquo;Source&rdquo; are available today in the Omnituum repositories
-          ahead of their npm release.
+          Two are installable today: <span className="omni-mono">@omnituum/pqc-shared</span> and{' '}
+          <span className="omni-mono">@omnituum/noise-kyber</span>. Packages marked
+          &ldquo;Source&rdquo; have public repositories; those marked &ldquo;In development&rdquo;
+          are neither published nor public yet. Omnituum is pre-audit — no outside firm has
+          reviewed this code.
         </p>
       </div>
     </section>

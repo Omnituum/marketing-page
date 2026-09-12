@@ -14,12 +14,12 @@ const trustPoints = [
   {
     icon: Award,
     title: 'Open Standards',
-    description: 'Built on NIST-approved ML-KEM (Kyber) and battle-tested X25519.',
+    description: 'Implements the ML-KEM scheme standardized in FIPS 203, combined with battle-tested X25519.',
   },
   {
     icon: Eye,
     title: 'Verifiable',
-    description: 'Open source, auditable, no black boxes. Trust the math, not the vendor.',
+    description: 'The core is public and readable — pqc-shared, envelope-registry and the secure-intake suite. The library is pre-audit: no outside firm has reviewed it.',
   },
 ];
 
@@ -34,7 +34,7 @@ export function TrustSection() {
             Security without trust assumptions
           </h2>
           <p className="omni-section-subtitle">
-            Omni is built on principles of cryptographic verification and zero custody.
+            Omnituum is built on principles of cryptographic verification and zero custody.
           </p>
         </div>
 

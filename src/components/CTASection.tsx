@@ -37,7 +37,7 @@ export function CTASection() {
             className="omni-btn omni-btn-lg bg-omni-violet/90 hover:bg-omni-violet
                        text-white font-semibold"
           >
-            Partner With Omni
+            Partner With Omnituum
             <ArrowRight className="w-5 h-5" />
           </button>
           <a

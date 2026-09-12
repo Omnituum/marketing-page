@@ -43,7 +43,7 @@ export function TechSection() {
             Cryptographic foundation
           </h2>
           <p className="omni-section-subtitle">
-            Built on NIST-approved algorithms and proven cryptographic primitives.
+            Implements NIST-standardized algorithms on proven cryptographic primitives.
           </p>
         </div>
 
