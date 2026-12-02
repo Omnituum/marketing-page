@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { OmniNavbar } from './OmniNavbar';
 import { OmniHero } from './OmniHero';
 import { PromisesSection } from './PromisesSection';
@@ -18,22 +17,14 @@ import { CTASection } from './CTASection';
 import { OmniFooter } from './OmniFooter';
 import { RequestAccessProvider } from '../context/RequestAccessContext';
 
+// The theme is static: <html data-theme="dark"> in index.html. Nothing toggles
+// it at runtime and there is no theme switcher.
 export default function OmniPage() {
-  // Force dark mode and enable scroll for Omni page
-  useEffect(() => {
-    document.documentElement.classList.add('dark');
-    document.body.classList.add('omni-page');
-
-    return () => {
-      document.body.classList.remove('omni-page');
-    };
-  }, []);
-
   return (
     <RequestAccessProvider>
-      <div className="min-h-screen bg-omni-black text-white overflow-x-hidden">
+      <div className="min-h-screen bg-canvas text-fg overflow-x-hidden">
         <OmniNavbar />
-        <main>
+        <main id="main" tabIndex={-1}>
           {/* Problem and benefit first. A security architect needs to know
               which budget line this comes out of before any lattice appears. */}
           <OmniHero />

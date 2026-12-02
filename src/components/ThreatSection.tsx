@@ -51,9 +51,8 @@ const LONG_LIVED = [
 
 export function ThreatSection() {
   return (
-    <section id="threats" className="relative omni-seam omni-section-primary omni-substrate material-noise">
+    <section id="threats" className="relative omni-seam omni-section-primary">
       {/* Section separator top */}
-      <div className="absolute top-0 left-0 right-0 omni-separator" />
 
       <div className="relative z-10 omni-container">
         <div className="omni-section-header">
@@ -73,8 +72,8 @@ export function ThreatSection() {
               key={index}
               className="omni-card omni-card-interactive rounded-xl p-6 flex flex-col"
             >
-              <div className="omni-card-icon-block omni-card-icon-lg omni-card-icon-round bg-omni-violet/10 border border-omni-violet/20">
-                <p.icon className="w-6 h-6 text-omni-violet/80" />
+              <div className="omni-card-icon-block omni-card-icon-lg omni-card-icon-round bg-subtle border border-line-decorative">
+                <p.icon className="w-6 h-6 text-accent-icon" />
               </div>
               <h3 className="omni-card-title mt-5">{p.title}</h3>
               <p className="omni-card-body flex-grow mt-3">{p.description}</p>
@@ -83,14 +82,14 @@ export function ThreatSection() {
         </div>
 
         <div className="mt-14 max-w-3xl mx-auto text-center">
-          <p className="omni-mono text-xs uppercase tracking-widest text-gray-400 mb-5">
+          <p className="omni-mono text-xs uppercase tracking-widest text-fg-secondary mb-5">
             Data with a decades-long confidentiality requirement
           </p>
           <ul className="flex flex-wrap justify-center gap-2.5">
             {LONG_LIVED.map((item) => (
               <li
                 key={item}
-                className="omni-mono text-xs text-gray-300 px-3 py-2 rounded-lg bg-omni-dark/50 border border-omni-indigo/15"
+                className="omni-mono text-xs text-fg px-3 py-2 rounded-lg bg-surface border border-line-decorative"
               >
                 {item}
               </li>

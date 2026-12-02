@@ -86,14 +86,13 @@ export function RequestPilotAccessForm({
   if (isSubmitted) {
     return (
       <div className={`text-center ${compact ? 'py-6' : 'py-10'}`}>
-        <div className="w-14 h-14 rounded-full bg-green-500/10 border border-green-500/20
-                        flex items-center justify-center mx-auto mb-5">
-          <CheckCircle className="w-7 h-7 text-green-400" />
+        <div className="w-14 h-14 rounded-full bg-subtle border border-line-decorative flex items-center justify-center mx-auto mb-5">
+          <CheckCircle className="w-7 h-7 text-fg-secondary" />
         </div>
-        <h3 className="text-xl font-bold text-white mb-2">
+        <h3 className="omni-heading-3 text-fg mb-2">
           Request Submitted
         </h3>
-        <p className="text-gray-400 text-sm mb-4 max-w-xs mx-auto">
+        <p className="text-fg-secondary text-sm mb-4 max-w-xs mx-auto">
           Your request has been submitted.
         </p>
 
@@ -102,7 +101,7 @@ export function RequestPilotAccessForm({
             resetForm();
             onSuccess?.();
           }}
-          className="text-omni-violet hover:text-omni-indigo transition-colors text-sm"
+          className="text-link hover:text-accent-hover transition-colors text-sm"
         >
           Done
         </button>
@@ -195,9 +194,9 @@ export function RequestPilotAccessForm({
 
       {/* Error message */}
       {submitError && (
-        <div className="flex items-start gap-3 p-4 rounded-lg bg-red-500/10 border border-red-500/20">
-          <AlertCircle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
-          <p className="text-red-400 text-sm">{submitError}</p>
+        <div role="alert" className="flex items-start gap-3 p-4 rounded-lg bg-surface border border-line-error">
+          <AlertCircle className="w-5 h-5 text-error flex-shrink-0 mt-0.5" aria-hidden="true" />
+          <p className="text-fg-secondary text-sm">{submitError}</p>
         </div>
       )}
 
@@ -205,8 +204,7 @@ export function RequestPilotAccessForm({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full omni-btn omni-btn-lg bg-omni-violet/90 hover:bg-omni-violet disabled:opacity-50
-                   text-white font-semibold mt-4"
+        className="w-full omni-btn omni-btn-lg omni-btn-primary mt-6"
       >
         {isSubmitting ? (
           <>

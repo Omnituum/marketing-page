@@ -1,6 +1,4 @@
-import { ArrowRight, ChevronDown } from 'lucide-react';
-import { OmniBackground } from './shared/OmniBackground';
-import { DecodeText } from './shared/DecodeText';
+import { ArrowRight } from 'lucide-react';
 import { useRequestAccess } from '../context/RequestAccessContext';
 
 /*
@@ -23,73 +21,61 @@ import { useRequestAccess } from '../context/RequestAccessContext';
 export function OmniHero() {
   const { handleRequestAccessClick } = useRequestAccess();
 
+  // V1 brand: no background animation, no text scramble and no colour-blended
+  // text (only the logo mark carries colour transitions; motion is not
+  // required). The headline uses the heading-1 style (Inter 600).
   return (
-    <section id="hero" className="relative min-h-screen flex items-center overflow-hidden">
-      <OmniBackground />
-
-      <div className="relative z-10 w-full omni-container py-24 md:py-32">
-        <div className="max-w-4xl">
-          <p className="omni-mono text-xs uppercase tracking-widest text-omni-teal mb-7">
+    <section id="hero" className="relative">
+      <div className="omni-container pt-32 pb-20 md:pt-40 md:pb-28">
+        <div className="max-w-3xl">
+          <p className="omni-eyebrow">
             A migration layer, not another security vendor
           </p>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-[4.25rem] font-bold mb-8 leading-[1.06] tracking-[-0.03em]">
-            <span className="bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
-              Add post-quantum protection
-            </span>
+          <h1 className="omni-heading-1 text-fg mb-6">
+            Add post-quantum protection
             <br />
-            <span className="bg-gradient-to-r from-omni-violet via-omni-indigo to-omni-teal bg-clip-text text-transparent">
-              <DecodeText text="without rebuilding your app" />
-            </span>
+            without rebuilding your app
           </h1>
 
-          <p className="text-lg sm:text-xl text-gray-300/90 max-w-2xl mb-5 leading-relaxed">
+          <p className="omni-body-l text-fg max-w-2xl mb-4">
             Omnituum gives engineering teams a hybrid cryptographic layer for protecting sensitive
             data, browser identities and system-to-system communication with both classical and
             post-quantum cryptography.
           </p>
 
-          <p className="text-base text-gray-400 max-w-2xl mb-10 leading-relaxed">
+          <p className="text-fg-secondary max-w-2xl mb-10">
             Begin the transition on the systems that need it now, without waiting for the rest of
             your stack to be rewritten.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-5 mb-10">
-            <button
-              onClick={handleRequestAccessClick}
-              className="omni-btn omni-btn-lg bg-omni-violet/90 hover:bg-omni-violet
-                         text-white font-medium justify-center"
-            >
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-10">
+            <button type="button" onClick={handleRequestAccessClick} className="omni-btn omni-btn-lg omni-btn-primary">
               Contact
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-5 h-5" aria-hidden="true" />
             </button>
-            <a
-              href="#technology"
-              className="omni-btn omni-btn-lg bg-transparent hover:bg-white/[0.04]
-                         text-gray-300 hover:text-white border border-gray-700
-                         hover:border-gray-600 font-medium justify-center"
-            >
+            <a href="#technology" className="omni-btn omni-btn-lg omni-btn-secondary">
               See the architecture
             </a>
           </div>
 
           {/* The algorithms, demoted to what they actually are: proof that the
               claim above rests on standardized primitives. */}
-          <div className="omni-chip inline-flex flex-wrap gap-x-2 gap-y-1">
-            <span className="omni-mono text-xs text-gray-300 tracking-tight">
+          <div className="omni-chip flex-wrap">
+            <span className="omni-mono text-fg">
               X25519 + ML-KEM-1024 · ML-DSA-65 · browser and server
             </span>
           </div>
-          <p className="omni-mono text-[0.6875rem] uppercase tracking-widest text-gray-400 mt-3">
+          <p className="omni-eyebrow mt-3 mb-0">
             Standardized in FIPS 203/204 — not FIPS-validated · pre-audit
           </p>
 
-          <div className="flex flex-wrap items-center gap-6 text-sm mt-8">
+          <div className="flex flex-wrap items-center gap-6 mt-8">
             <a
               href="https://github.com/omnituum/pqc-shared"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 hover:text-white transition-colors"
+              className="omni-label text-link underline underline-offset-2 hover:text-accent-hover"
             >
               GitHub
             </a>
@@ -97,22 +83,15 @@ export function OmniHero() {
               href="https://www.npmjs.com/package/@omnituum/pqc-shared"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 hover:text-white transition-colors"
+              className="omni-label text-link underline underline-offset-2 hover:text-accent-hover"
             >
               npm
             </a>
-            <span className="omni-mono text-xs text-gray-400 px-3 py-1.5 rounded-lg bg-omni-dark/50 border border-omni-indigo/15">
+            <span className="omni-chip omni-mono">
               v0.7.1
             </span>
           </div>
         </div>
-      </div>
-
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2">
-        <a href="#promises" className="flex flex-col items-center gap-2 text-gray-500/60 hover:text-gray-400 transition-colors">
-          <span className="text-xs uppercase tracking-widest">Scroll</span>
-          <ChevronDown className="w-4 h-4" />
-        </a>
       </div>
     </section>
   );

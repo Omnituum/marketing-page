@@ -34,8 +34,7 @@ const INTEGRATIONS = [
 
 export function ProofInProductionSection() {
   return (
-    <section id="in-use" className="relative omni-seam omni-section-primary bg-omni-black">
-      <div className="absolute top-0 left-0 right-0 omni-separator" />
+    <section id="in-use" className="relative omni-seam omni-section-primary bg-canvas">
 
       <div className="relative z-10 omni-container">
         <div className="omni-section-header">
@@ -52,23 +51,23 @@ export function ProofInProductionSection() {
           <dl className="space-y-5">
             {INTEGRATIONS.map((i) => (
               <div key={i.pkg} className="sm:flex sm:gap-6">
-                <dt className="omni-mono text-xs text-omni-teal sm:w-64 sm:shrink-0 sm:pt-0.5 break-words">
+                <dt className="omni-mono text-xs text-fg-secondary sm:w-64 sm:shrink-0 sm:pt-0.5 break-words">
                   {i.pkg}
                 </dt>
-                <dd className="text-sm text-gray-400 leading-relaxed mt-1 sm:mt-0">{i.role}</dd>
+                <dd className="text-sm text-fg-secondary leading-relaxed mt-1 sm:mt-0">{i.role}</dd>
               </div>
             ))}
           </dl>
 
-          <div className="mt-8 pt-6 border-t border-omni-indigo/10">
+          <div className="mt-8 pt-6 border-t border-line-decorative">
             <a
               href="https://loggielabs.com"
-              className="inline-flex items-center gap-1.5 text-sm text-omni-violet hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm text-link hover:text-fg transition-colors"
             >
               See what Loggie built with it
               <ArrowUpRight className="w-4 h-4" />
             </a>
-            <p className="text-gray-400 text-xs mt-4 leading-relaxed">
+            <p className="text-fg-secondary text-xs mt-4 leading-relaxed">
               Loggie is itself a public beta running on a test network, and it does not pin the
               current release of every package. It is a working integration, not a production
               reference.

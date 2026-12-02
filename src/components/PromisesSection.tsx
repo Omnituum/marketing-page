@@ -29,8 +29,7 @@ const promises = [
 
 export function PromisesSection() {
   return (
-    <section id="promises" className="relative omni-seam omni-section-primary bg-omni-black">
-      <div className="absolute top-0 left-0 right-0 omni-separator" />
+    <section id="promises" className="relative omni-seam omni-section-primary bg-canvas">
 
       <div className="relative z-10 omni-container">
         <div className="omni-section-header">
@@ -44,8 +43,8 @@ export function PromisesSection() {
         <div className="omni-card-grid omni-card-grid-2">
           {promises.map((p) => (
             <div key={p.title} className="omni-card omni-card-interactive rounded-xl p-7 flex flex-col">
-              <div className="omni-card-icon-block bg-omni-violet/10 border border-omni-violet/20">
-                <p.icon className="w-5 h-5 text-omni-violet" />
+              <div className="omni-card-icon-block bg-subtle border border-line-decorative">
+                <p.icon className="w-5 h-5 text-accent-icon" />
               </div>
               <h3 className="omni-card-title mt-5">{p.title}</h3>
               <p className="omni-card-body flex-grow mt-3">{p.body}</p>

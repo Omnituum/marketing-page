@@ -1,4 +1,4 @@
-import { FileText, Shield, Lock, ArrowRight, Layers } from 'lucide-react';
+import { FileText, KeyRound, Lock, ArrowRight, Layers } from 'lucide-react';
 
 const steps = [
   {
@@ -7,7 +7,7 @@ const steps = [
     description: 'Any file, message, or payload',
   },
   {
-    icon: Shield,
+    icon: KeyRound,
     label: 'Hybrid PQC Encryption',
     description: 'X25519 + ML-KEM-1024 combined',
   },
@@ -20,7 +20,7 @@ const steps = [
 
 export function SolutionSection() {
   return (
-    <section className="relative omni-seam omni-section-primary bg-omni-black">
+    <section className="relative omni-seam omni-section-primary bg-canvas">
       <div className="omni-container">
         {/* Section header with eyebrow */}
         <div className="omni-section-header">
@@ -38,21 +38,20 @@ export function SolutionSection() {
           {steps.map((step, index) => (
             <div key={index} className="flex items-center">
               <div className="omni-card rounded-xl p-6 text-center w-64 md:w-56 lg:w-64">
-                <div className="w-14 h-14 rounded-full bg-omni-violet/10 border border-omni-violet/20
-                                flex items-center justify-center mx-auto mb-5">
-                  <step.icon className="w-7 h-7 text-omni-violet" />
+                <div className="w-14 h-14 rounded-full bg-subtle border border-line-decorative flex items-center justify-center mx-auto mb-5">
+                  <step.icon className="w-7 h-7 text-accent-icon" />
                 </div>
-                <h3 className="text-white font-semibold text-lg mb-2">{step.label}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed">{step.description}</p>
+                <h3 className="text-fg font-semibold text-lg mb-2">{step.label}</h3>
+                <p className="text-fg-secondary text-sm leading-relaxed">{step.description}</p>
               </div>
               {index < steps.length - 1 && (
                 <div className="hidden md:flex items-center px-6">
-                  <ArrowRight className="w-6 h-6 text-omni-violet/40" />
+                  <ArrowRight className="w-6 h-6 text-accent-icon" />
                 </div>
               )}
               {index < steps.length - 1 && (
                 <div className="md:hidden py-3">
-                  <ArrowRight className="w-6 h-6 text-omni-violet/40 rotate-90" />
+                  <ArrowRight className="w-6 h-6 text-accent-icon rotate-90" />
                 </div>
               )}
             </div>
@@ -60,36 +59,35 @@ export function SolutionSection() {
         </div>
 
         {/* Platform Architecture */}
-        <div className="mt-20 pt-12 border-t border-gray-800/20">
+        <div className="mt-20 pt-12 border-t border-line-decorative">
           <div className="flex items-center justify-center gap-2 mb-8">
-            <Layers className="w-4 h-4 text-gray-500" />
+            <Layers className="w-4 h-4 text-fg-secondary" />
             <span className="omni-eyebrow mb-0">Platform Architecture</span>
           </div>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-0">
-            <div className="px-6 py-4 rounded-xl bg-omni-violet/10 border border-omni-violet/20">
-              <span className="text-omni-violet font-medium">Omnituum Security Layer</span>
+            <div className="px-6 py-4 rounded-xl bg-subtle border border-line-decorative">
+              <span className="text-fg font-medium">Omnituum Security Layer</span>
             </div>
             <div className="hidden sm:block px-4">
-              <ArrowRight className="w-5 h-5 text-gray-600" />
+              <ArrowRight className="w-5 h-5 text-fg-secondary" />
             </div>
             <div className="sm:hidden py-2">
-              <ArrowRight className="w-5 h-5 text-gray-600 rotate-90" />
+              <ArrowRight className="w-5 h-5 text-fg-secondary rotate-90" />
             </div>
             <a
               href="https://loggielabs.com"
-              className="px-6 py-4 rounded-xl bg-purple-500/10 border border-purple-500/20
-                         hover:border-purple-500/40 transition-colors"
+              className="px-6 py-4 rounded-xl bg-subtle border border-line-decorative hover:border-line-input-hover transition-colors"
             >
-              <span className="text-purple-400 font-medium">Loggie Platform</span>
+              <span className="text-fg-secondary font-medium">Loggie Platform</span>
             </a>
             <div className="hidden sm:block px-4">
-              <ArrowRight className="w-5 h-5 text-gray-600" />
+              <ArrowRight className="w-5 h-5 text-fg-secondary" />
             </div>
             <div className="sm:hidden py-2">
-              <ArrowRight className="w-5 h-5 text-gray-600 rotate-90" />
+              <ArrowRight className="w-5 h-5 text-fg-secondary rotate-90" />
             </div>
-            <div className="px-6 py-4 rounded-xl bg-gray-800/50 border border-gray-700/30">
-              <span className="text-gray-400 font-medium">Your Use Cases</span>
+            <div className="px-6 py-4 rounded-xl bg-subtle border border-line-decorative">
+              <span className="text-fg-secondary font-medium">Your Use Cases</span>
             </div>
           </div>
         </div>

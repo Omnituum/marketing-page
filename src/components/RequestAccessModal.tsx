@@ -76,7 +76,7 @@ export function RequestAccessModal({ isOpen, onClose }: RequestAccessModalProps)
     >
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+        className="absolute inset-0 bg-canvas opacity-90"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -84,22 +84,19 @@ export function RequestAccessModal({ isOpen, onClose }: RequestAccessModalProps)
       {/* Modal */}
       <div
         ref={modalRef}
-        className="relative w-full max-w-3xl max-h-[90vh] flex flex-col
-                   bg-omni-dark border border-gray-800 rounded-2xl shadow-2xl overflow-hidden"
+        className="relative w-full max-w-3xl max-h-[90vh] flex flex-col bg-surface border border-line-decorative rounded-2xl shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex-shrink-0 flex items-center justify-between p-5 sm:p-6
-                        border-b border-gray-800/50">
+        <div className="flex-shrink-0 flex items-center justify-between p-5 sm:p-6 border-b border-line-decorative">
           <div>
-            <h2 id="request-access-title" className="text-xl sm:text-2xl font-bold text-white">
+            <h2 id="request-access-title" className="omni-heading-3 text-fg">
               Contact
             </h2>
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-gray-400 hover:text-white transition-colors rounded-lg
-                       hover:bg-gray-800/50"
+            className="p-2 text-fg-secondary hover:text-fg transition-colors rounded-lg hover:bg-hover"
             aria-label="Close modal"
           >
             <X className="w-6 h-6" />

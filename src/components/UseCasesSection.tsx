@@ -44,8 +44,7 @@ const useCases = [
 
 export function UseCasesSection() {
   return (
-    <section id="use-cases" className="relative omni-seam omni-section-primary omni-substrate material-noise">
-      <div className="absolute top-0 left-0 right-0 omni-separator" />
+    <section id="use-cases" className="relative omni-seam omni-section-primary">
 
       <div className="relative z-10 omni-container">
         <div className="omni-section-header">
@@ -63,8 +62,8 @@ export function UseCasesSection() {
         <div className="omni-card-grid omni-card-grid-3">
           {useCases.map((u) => (
             <div key={u.sector} className="omni-card omni-card-interactive rounded-xl p-6 flex flex-col">
-              <div className="omni-card-icon-block bg-omni-indigo/10 border border-omni-indigo/20">
-                <u.icon className="w-5 h-5 text-omni-indigo" />
+              <div className="omni-card-icon-block bg-subtle border border-line-decorative">
+                <u.icon className="w-5 h-5 text-accent-icon" />
               </div>
               <h3 className="omni-card-title mt-5">{u.sector}</h3>
               <p className="omni-card-body flex-grow mt-3">{u.body}</p>
@@ -72,7 +71,7 @@ export function UseCasesSection() {
           ))}
         </div>
 
-        <p className="text-gray-400 text-sm text-center mt-10 max-w-2xl mx-auto leading-relaxed">
+        <p className="text-fg-secondary text-sm text-center mt-10 max-w-2xl mx-auto leading-relaxed">
           Omnituum implements NIST-standardized algorithms. It is not FIPS-validated and holds no
           certification, so it does not make any system compliant with any regime on its own — what
           it changes is the cryptography underneath.

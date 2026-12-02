@@ -10,5 +10,9 @@ export default defineConfig({
   base: './', // Use relative paths for static hosting
   build: {
     target: 'esnext',
+    // Never inline assets as data: URIs. Brand files must reach the browser
+    // byte-identical to src/brand/v1/PROVENANCE.json, so that deployed asset
+    // hashes can be compared with the vendored ones.
+    assetsInlineLimit: 0,
   },
 })

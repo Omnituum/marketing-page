@@ -1,17 +1,17 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useRequestAccess } from '../context/RequestAccessContext';
+import markUrl from '../brand/v1/logo/omnituum-mark-flat-dark.svg';
 
+/*
+ * Top bar per design-system/components/navigation.md: 56 px, bg.surface with a
+ * border.decorative bottom edge, the flat mark at 32 px with the name as text
+ * (a lockup is never shrunk below its 84 px minimum). The header is always
+ * dark (data-theme="dark"), whatever theme the page below uses.
+ */
 export function OmniNavbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { handleRequestAccessClick } = useRequestAccess();
-
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   const navLinks = [
     { label: 'Home', href: '#hero' },
@@ -23,82 +23,72 @@ export function OmniNavbar() {
   ];
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-omni-black/90 backdrop-blur-lg border-b border-gray-800/50' : ''
-    }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          {/* Logo */}
-          <a href="#hero" className="flex items-center">
-            <img
-              src="/omnituum-wordmark.png"
-              alt="Omnituum"
-              className="h-3 md:h-5 w-auto"
-            />
+    <header data-theme="dark" className="fixed top-0 left-0 right-0 z-50 bg-surface border-b border-line-decorative">
+      <a href="#main" className="omni-skip-link">Skip to main content</a>
+      <nav aria-label="Primary" className="omni-container">
+        <div className="flex items-center justify-between h-14">
+          <a href="#hero" className="flex items-center gap-2 min-h-touch text-fg">
+            <img src={markUrl} alt="" width={32} height={32} className="w-8 h-8" />
+            <span className="font-sans font-semibold text-lg">Omnituum</span>
           </a>
 
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-6">
             {navLinks.map(link => (
               <a
                 key={link.href}
                 href={link.href}
-                className="text-gray-400 hover:text-white transition-colors"
+                className="omni-label text-fg-secondary hover:text-fg transition-colors"
               >
                 {link.label}
               </a>
             ))}
           </div>
 
-          {/* CTA Button */}
           <div className="hidden md:block">
-            <button
-              onClick={handleRequestAccessClick}
-              className="px-6 py-2.5 bg-omni-violet hover:bg-omni-violet/80
-                         text-white font-medium rounded-lg transition-all"
-            >
+            <button type="button" onClick={handleRequestAccessClick} className="omni-btn omni-btn-secondary">
               Contact
             </button>
           </div>
 
-          {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2 text-white"
+            type="button"
+            className="md:hidden flex items-center justify-center min-w-touch min-h-touch text-fg"
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-menu"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-6 h-6" aria-hidden="true" /> : <Menu className="w-6 h-6" aria-hidden="true" />}
           </button>
         </div>
-      </div>
+      </nav>
 
-      {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-omni-black border-t border-gray-800/50">
-          <div className="px-4 py-4 space-y-3">
+        <div id="mobile-menu" className="md:hidden bg-surface border-t border-line-decorative">
+          <div className="omni-container py-4 space-y-1">
             {navLinks.map(link => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block py-2 text-gray-400 hover:text-white transition-colors"
+                className="flex items-center min-h-touch omni-label text-fg-secondary hover:text-fg"
               >
                 {link.label}
               </a>
             ))}
             <button
+              type="button"
               onClick={(e) => {
                 setMobileMenuOpen(false);
                 handleRequestAccessClick(e);
               }}
-              className="block w-full text-center px-6 py-3 bg-omni-violet hover:bg-omni-violet/80
-                         text-white font-medium rounded-lg transition-all mt-4"
+              className="omni-btn omni-btn-secondary w-full mt-4"
             >
               Contact
             </button>
           </div>
         </div>
       )}
-
-    </nav>
+    </header>
   );
 }

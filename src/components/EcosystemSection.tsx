@@ -2,11 +2,13 @@ import { Box, Bluetooth, Database, FileJson, Globe, KeyRound, QrCode } from 'luc
 
 type PackageStatus = 'npm' | 'Source' | 'In development' | 'Experimental';
 
+// Package state is carried by the word, never by colour (components/README.md
+// rule 6): every label uses the same neutral treatment.
 const statusStyles: Record<PackageStatus, string> = {
-  npm: 'bg-green-500/10 text-green-400 border-green-500/20',
-  Source: 'bg-omni-teal/10 text-omni-teal border-omni-teal/20',
-  'In development': 'bg-omni-violet/10 text-omni-violet border-omni-violet/20',
-  Experimental: 'bg-gray-500/10 text-gray-400 border-gray-500/20',
+  npm: 'bg-surface text-fg-secondary border-line-decorative',
+  Source: 'bg-surface text-fg-secondary border-line-decorative',
+  'In development': 'bg-surface text-fg-secondary border-line-decorative',
+  Experimental: 'bg-surface text-fg-secondary border-line-decorative',
 };
 
 const packages: Array<{
@@ -73,7 +75,7 @@ const packages: Array<{
 
 export function EcosystemSection() {
   return (
-    <section id="ecosystem" className="relative omni-seam omni-section-primary bg-omni-black">
+    <section id="ecosystem" className="relative omni-seam omni-section-primary bg-canvas">
       <div className="relative z-10 omni-container">
         {/* Section header with eyebrow */}
         <div className="omni-section-header">
@@ -96,8 +98,8 @@ export function EcosystemSection() {
               className="omni-card omni-card-interactive rounded-xl p-6 flex flex-col"
             >
               <div className="flex justify-between mb-5">
-                <div className="omni-card-icon-block bg-omni-indigo/10 border border-omni-indigo/20 mb-0">
-                  <pkg.icon className="w-5 h-5 text-omni-indigo" />
+                <div className="omni-card-icon-block bg-subtle border border-line-decorative mb-0">
+                  <pkg.icon className="w-5 h-5 text-accent-icon" />
                 </div>
                 <span
                   className={`px-3 py-1 text-xs font-medium rounded-full border h-fit ${statusStyles[pkg.status]}`}
@@ -105,13 +107,13 @@ export function EcosystemSection() {
                   {pkg.status === 'npm' ? 'On npm' : pkg.status}
                 </span>
               </div>
-              <h3 className="text-white font-mono text-sm font-semibold mb-3 break-words">
+              <h3 className="text-fg font-mono text-sm font-semibold mb-3 break-words">
                 {pkg.href ? (
                   <a
                     href={pkg.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-omni-teal transition-colors"
+                    className="hover:text-fg transition-colors"
                   >
                     {pkg.name}
                   </a>
@@ -124,7 +126,7 @@ export function EcosystemSection() {
           ))}
         </div>
 
-        <p className="text-gray-500 text-sm text-center mt-10 max-w-2xl mx-auto">
+        <p className="text-fg-secondary text-sm text-center mt-10 max-w-2xl mx-auto">
           All packages share the same NIST-standardized primitives and envelope formats.
           Two are installable today: <span className="omni-mono">@omnituum/pqc-shared</span> and{' '}
           <span className="omni-mono">@omnituum/noise-kyber</span>. Packages marked

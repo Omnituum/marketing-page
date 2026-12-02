@@ -1,4 +1,4 @@
-import { Cpu, Layers, PenLine, ShieldCheck } from 'lucide-react';
+import { Cpu, Layers, PenLine, Combine } from 'lucide-react';
 
 const algorithms = [
   {
@@ -16,7 +16,7 @@ const algorithms = [
     badge: 'Classical',
   },
   {
-    icon: ShieldCheck,
+    icon: Combine,
     name: 'Hybrid Mode',
     subtitle: 'X25519 + ML-KEM',
     description: 'The current hybrid key-wrap in pqc-shared requires both the X25519 secret and the ML-KEM secret to recover a key.',
@@ -33,7 +33,7 @@ const algorithms = [
 
 export function TechSection() {
   return (
-    <section id="technology" className="relative omni-seam omni-section-primary omni-substrate material-noise">
+    <section id="technology" className="relative omni-seam omni-section-primary">
 
       <div className="relative z-10 omni-container">
         {/* Section header with eyebrow */}
@@ -56,16 +56,16 @@ export function TechSection() {
             >
               {/* Header row: icon + badge, top-aligned */}
               <div className="flex justify-between mb-5">
-                <div className="omni-card-icon-block bg-omni-indigo/10 border border-omni-indigo/20 mb-0">
-                  <algo.icon className="w-5 h-5 text-omni-indigo" />
+                <div className="omni-card-icon-block bg-subtle border border-line-decorative mb-0">
+                  <algo.icon className="w-5 h-5 text-accent-icon" />
                 </div>
-                <span className="px-3 py-1 text-xs font-medium rounded-full bg-omni-violet/10 text-omni-violet border border-omni-violet/20 h-fit">
+                <span className="px-3 py-1 text-xs font-medium rounded-full bg-surface text-fg-secondary border border-line-decorative h-fit">
                   {algo.badge}
                 </span>
               </div>
               {/* Title first, subtitle second */}
               <h3 className="omni-spec-value mb-1">{algo.name}</h3>
-              <p className="text-omni-teal text-sm mb-3">{algo.subtitle}</p>
+              <p className="text-fg-secondary text-sm mb-3">{algo.subtitle}</p>
               {/* Description fills remaining space */}
               <p className="omni-card-body flex-grow">{algo.description}</p>
             </div>

@@ -28,7 +28,7 @@ function highlight(source: string) {
   for (const m of source.matchAll(TOKEN)) {
     const at = m.index ?? 0;
     if (at > last) out.push(source.slice(last, at));
-    const cls = m[1] ? 'text-omni-indigo' : m[2] ? 'text-green-400' : 'text-yellow-400';
+    const cls = m[1] ? 'text-link' : m[2] ? 'text-fg' : 'text-fg-secondary';
     out.push(
       <span key={key++} className={cls}>
         {m[0]}
@@ -50,7 +50,7 @@ export function DevSection() {
   };
 
   return (
-    <section id="developers" className="relative omni-seam omni-section-primary omni-substrate material-noise">
+    <section id="developers" className="relative omni-seam omni-section-primary">
 
       <div className="relative z-10 omni-container omni-container-narrow">
         {/* Section header with eyebrow */}
@@ -65,17 +65,16 @@ export function DevSection() {
         </div>
 
         {/* Code block - clearly separated with overflow handling */}
-        <div className="omni-card rounded-xl overflow-hidden shadow-lg shadow-black/20">
+        <div className="omni-card rounded-xl overflow-hidden shadow-lg">
           {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-omni-indigo/10">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-line-decorative">
             <div className="flex items-center gap-2">
-              <Terminal className="w-4 h-4 text-omni-indigo" />
-              <span className="text-sm text-gray-400">@omnituum/pqc-shared</span>
+              <Terminal className="w-4 h-4 text-accent-icon" />
+              <span className="text-sm text-fg-secondary">@omnituum/pqc-shared</span>
             </div>
             <button
               onClick={handleCopy}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs text-gray-400
-                         hover:text-white transition-colors rounded bg-omni-dark/50 hover:bg-omni-dark"
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs text-fg-secondary hover:text-fg transition-colors rounded bg-surface hover:bg-hover"
             >
               {copied ? (
                 <>
@@ -96,7 +95,7 @@ export function DevSection() {
               the Copy button could hand a developer different code from the one
               on screen. Highlighting is applied by pattern, not by hand. */}
           <pre className="p-4 omni-code-scroll text-sm">
-            <code className="text-gray-300">{highlight(codeExample)}</code>
+            <code className="text-fg">{highlight(codeExample)}</code>
           </pre>
         </div>
 
@@ -105,29 +104,29 @@ export function DevSection() {
             removed when it went end-of-life, and the library has never been
             externally reviewed. */}
         <div className="mt-8 omni-card rounded-xl p-6 md:p-7">
-          <h3 className="omni-mono text-xs uppercase tracking-widest text-omni-teal mb-5">
+          <h3 className="omni-mono text-xs uppercase tracking-widest text-fg-secondary mb-5">
             Before you install
           </h3>
           <dl className="space-y-4 text-sm">
             <div>
-              <dt className="text-white font-medium">Browsers need a secure context</dt>
-              <dd className="text-gray-400 mt-1 leading-relaxed">
+              <dt className="text-fg font-medium">Browsers need a secure context</dt>
+              <dd className="text-fg-secondary mt-1 leading-relaxed">
                 Browsers expose WebCrypto only in a secure context (
                 <span className="omni-mono">https://</span> or{' '}
                 <span className="omni-mono">localhost</span>).
               </dd>
             </div>
             <div>
-              <dt className="text-white font-medium">Node 20 or newer</dt>
-              <dd className="text-gray-400 mt-1 leading-relaxed">
+              <dt className="text-fg font-medium">Node 20 or newer</dt>
+              <dd className="text-fg-secondary mt-1 leading-relaxed">
                 Node 18 reached end-of-life and its WebCrypto polyfill has been removed. Deno, Bun
                 and Cloudflare Workers expose <span className="omni-mono">globalThis.crypto</span>{' '}
                 natively.
               </dd>
             </div>
             <div>
-              <dt className="text-white font-medium">Pre-audit</dt>
-              <dd className="text-gray-400 mt-1 leading-relaxed">
+              <dt className="text-fg font-medium">Pre-audit</dt>
+              <dd className="text-fg-secondary mt-1 leading-relaxed">
                 No outside firm has reviewed this code. It ships golden test vectors for regression
                 detection, and it is not FIPS-validated — implementing a standardized algorithm
                 confers no validation status.
@@ -143,7 +142,7 @@ export function DevSection() {
               href="https://www.npmjs.com/package/@omnituum/pqc-shared"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2.5 text-sm font-medium text-omni-violet hover:text-white transition-colors border border-omni-violet/30 rounded-xl hover:bg-omni-violet/10"
+              className="omni-btn omni-btn-secondary"
             >
               npm @omnituum/pqc-shared
             </a>
@@ -151,7 +150,7 @@ export function DevSection() {
               href="https://github.com/omnituum/pqc-shared"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2.5 text-sm font-medium text-gray-400 hover:text-white transition-colors border border-gray-500/30 rounded-xl hover:bg-gray-500/10"
+              className="omni-btn omni-btn-secondary"
             >
               GitHub Repository
             </a>

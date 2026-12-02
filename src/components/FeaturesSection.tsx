@@ -25,7 +25,7 @@ const features = [
 
 export function FeaturesSection() {
   return (
-    <section id="how-it-works" className="relative omni-seam omni-section-primary omni-substrate material-noise">
+    <section id="how-it-works" className="relative omni-seam omni-section-primary">
 
       <div className="relative z-10 omni-container">
         {/* Section header with eyebrow */}
@@ -46,8 +46,8 @@ export function FeaturesSection() {
               key={index}
               className="omni-card omni-card-interactive rounded-xl p-6 text-center flex flex-col"
             >
-              <div className="omni-card-icon-block omni-card-icon-lg omni-card-icon-round bg-omni-teal/10 border border-omni-teal/20 mx-auto">
-                <feature.icon className="w-6 h-6 text-omni-teal" />
+              <div className="omni-card-icon-block omni-card-icon-lg omni-card-icon-round bg-subtle border border-line-decorative mx-auto">
+                <feature.icon className="w-6 h-6 text-accent-icon" />
               </div>
               <h3 className="omni-card-title">{feature.title}</h3>
               <p className="omni-card-body flex-grow">{feature.description}</p>

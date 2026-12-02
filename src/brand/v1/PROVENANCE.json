@@ -1,0 +1,107 @@
+{
+  "schema": "omnituum-site-brand-provenance/1",
+  "source_repository": "Omnituum-branding (private)",
+  "source_revision": "e6252afde44c26c87503cf2971ca57ced3c9d93e",
+  "source_release": "1.0.0-rc",
+  "note": "Copied byte-for-byte with `git show <revision>:<source_path>`. The trust anchor is scripts/brand-allowlist.mjs (pinned revision, allowed paths, reviewed sha256); scripts/check-brand.mjs verifies these files against it offline before every build. Fonts are not vendored: the brand package ships TTF sources only, and WOFF2 exports are requested from the brand lane.",
+  "files": [
+    {
+      "source_path": "design-system/styles/tokens.css",
+      "destination_path": "src/brand/v1/styles/tokens.css",
+      "sha256_source": "b3dc38e69364ef0b1fae5fa67ad0d66420cb6a55eaf2eef7df1e029b5ef4f653",
+      "sha256_destination": "b3dc38e69364ef0b1fae5fa67ad0d66420cb6a55eaf2eef7df1e029b5ef4f653",
+      "derivation": "none"
+    },
+    {
+      "source_path": "design-system/styles/light.css",
+      "destination_path": "src/brand/v1/styles/light.css",
+      "sha256_source": "1b51e7f58dc4ba817a615c035dcf5aab1174af7c1c8fc4364686972b6f3c700a",
+      "sha256_destination": "1b51e7f58dc4ba817a615c035dcf5aab1174af7c1c8fc4364686972b6f3c700a",
+      "derivation": "none"
+    },
+    {
+      "source_path": "design-system/styles/dark.css",
+      "destination_path": "src/brand/v1/styles/dark.css",
+      "sha256_source": "86d9efa8d8c4dc60e67993dc0f8268940fa278c097d85b8ff3613dafcc8bb5d6",
+      "sha256_destination": "86d9efa8d8c4dc60e67993dc0f8268940fa278c097d85b8ff3613dafcc8bb5d6",
+      "derivation": "none"
+    },
+    {
+      "source_path": "brand/logo/v1/omnituum-mark-flat-dark.svg",
+      "destination_path": "src/brand/v1/logo/omnituum-mark-flat-dark.svg",
+      "sha256_source": "3337f6e013303dee0212cc3eceae899be6f4128b0859dd1b34f94c6ab2b78e0d",
+      "sha256_destination": "3337f6e013303dee0212cc3eceae899be6f4128b0859dd1b34f94c6ab2b78e0d",
+      "derivation": "none"
+    },
+    {
+      "source_path": "brand/logo/v1/omnituum-lockup-horizontal-dark.svg",
+      "destination_path": "src/brand/v1/logo/omnituum-lockup-horizontal-dark.svg",
+      "sha256_source": "77da4af8383a8b8042ba9c0352eb8080b575704de165d51eded2545a1fc450dd",
+      "sha256_destination": "77da4af8383a8b8042ba9c0352eb8080b575704de165d51eded2545a1fc450dd",
+      "derivation": "none"
+    },
+    {
+      "source_path": "exports/web/favicon.ico",
+      "destination_path": "public/favicon.ico",
+      "sha256_source": "0fa95160cd3106d757740a74a1f257b64381cceecc4f7f2773004a06cb1bcebb",
+      "sha256_destination": "0fa95160cd3106d757740a74a1f257b64381cceecc4f7f2773004a06cb1bcebb",
+      "derivation": "none"
+    },
+    {
+      "source_path": "exports/web/favicon.svg",
+      "destination_path": "public/favicon.svg",
+      "sha256_source": "f1d2870243e76d451b782ba31cc8d6d9d7b4901063db4e91b1c28ad407589e6b",
+      "sha256_destination": "f1d2870243e76d451b782ba31cc8d6d9d7b4901063db4e91b1c28ad407589e6b",
+      "derivation": "none"
+    },
+    {
+      "source_path": "exports/web/favicon-16.png",
+      "destination_path": "public/favicon-16.png",
+      "sha256_source": "f47b13c66898436281ccf524012405d0341b0d72de4ba138f73362eb47a39755",
+      "sha256_destination": "f47b13c66898436281ccf524012405d0341b0d72de4ba138f73362eb47a39755",
+      "derivation": "none"
+    },
+    {
+      "source_path": "exports/web/favicon-32.png",
+      "destination_path": "public/favicon-32.png",
+      "sha256_source": "0b7b7b328d1e01aa9047edb62f27a1ba9b18ad2392511d90cc5b74902fcaf980",
+      "sha256_destination": "0b7b7b328d1e01aa9047edb62f27a1ba9b18ad2392511d90cc5b74902fcaf980",
+      "derivation": "none"
+    },
+    {
+      "source_path": "exports/web/favicon-48.png",
+      "destination_path": "public/favicon-48.png",
+      "sha256_source": "e755117343172e182b38d5c0596fa3742328fe7da2f078f3deab71d34bcf5743",
+      "sha256_destination": "e755117343172e182b38d5c0596fa3742328fe7da2f078f3deab71d34bcf5743",
+      "derivation": "none"
+    },
+    {
+      "source_path": "exports/web/apple-touch-icon.png",
+      "destination_path": "public/apple-touch-icon.png",
+      "sha256_source": "3bc9976a2a510ebfd221253548816ba1d7a8943772588a8c8d5f96a7dd692ea9",
+      "sha256_destination": "3bc9976a2a510ebfd221253548816ba1d7a8943772588a8c8d5f96a7dd692ea9",
+      "derivation": "none"
+    },
+    {
+      "source_path": "exports/web/android-chrome-192.png",
+      "destination_path": "public/android-chrome-192.png",
+      "sha256_source": "a8181adbfa18c875df5c5a0d4898b94d9e910cd9663e20aab6e004c21f8872f8",
+      "sha256_destination": "a8181adbfa18c875df5c5a0d4898b94d9e910cd9663e20aab6e004c21f8872f8",
+      "derivation": "none"
+    },
+    {
+      "source_path": "exports/web/android-chrome-512.png",
+      "destination_path": "public/android-chrome-512.png",
+      "sha256_source": "809a0f56ac839310c24bdc558fb2c591f232cf27c3e4ea8eb260a1686a7edf3c",
+      "sha256_destination": "809a0f56ac839310c24bdc558fb2c591f232cf27c3e4ea8eb260a1686a7edf3c",
+      "derivation": "none"
+    },
+    {
+      "source_path": "exports/social/omnituum-github-social-preview-1280x640.png",
+      "destination_path": "public/omnituum-share-card.png",
+      "sha256_source": "0a1f96abb47ccc1f499dd0ddd597d642df0a8dc31455b0f1e5af111961a20e77",
+      "sha256_destination": "0a1f96abb47ccc1f499dd0ddd597d642df0a8dc31455b0f1e5af111961a20e77",
+      "derivation": "none"
+    }
+  ]
+}
