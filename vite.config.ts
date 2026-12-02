@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// Standalone Omni marketing page configuration
+// Omnituum marketing site: two static pages, no router.
 export default defineConfig({
   plugins: [react()],
   server: {
@@ -14,5 +14,13 @@ export default defineConfig({
     // byte-identical to src/brand/v1/PROVENANCE.json, so that deployed asset
     // hashes can be compared with the vendored ones.
     assetsInlineLimit: 0,
+    // Two HTML entry points: the home page and /security/. Paths resolve
+    // against the project root, where the build scripts run.
+    rollupOptions: {
+      input: {
+        main: 'index.html',
+        security: 'security/index.html',
+      },
+    },
   },
 })

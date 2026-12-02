@@ -1,14 +1,15 @@
 # Omnituum Marketing
 
-Marketing website for Omnituum — browser-native post-quantum cryptography for secure messaging, files, and identities.
+Source of the [omnituum.com](https://omnituum.com/) website.
 
 ## What This Is
 
-A single-page marketing site for [omnituum.com](https://omnituum.com/) that showcases Omnituum's post-quantum security platform. Includes hero, threat/solution messaging, technical deep-dives, feature highlights, developer info, and an encrypted pilot access signup form powered by `@omnituum/secure-intake-client`.
+A static two-page site built with Vite:
 
-## Status
+- `/`: the home page (problem, approach, technology, assurance summary, contact);
+- `/security/`: security and assurance.
 
-**Production** — live at [omnituum.com](https://omnituum.com/) (v1.0.0).
+Inquiries go to an ordinary email address. The application contains no inquiry forms or analytics integration.
 
 ## Getting Started
 
@@ -16,49 +17,46 @@ A single-page marketing site for [omnituum.com](https://omnituum.com/) that show
 
 ```bash
 # Install dependencies
-pnpm install
+pnpm install --frozen-lockfile
 
 # Start dev server (port 3000)
 pnpm dev
 
-# Production build
+# Build (runs the claims and brand checks first)
 pnpm build
 
-# Preview production build
+# Preview the build
 pnpm preview
 ```
 
-**Environment:** Copy `.env.example` and set:
-- `VITE_INTAKE_ENDPOINT` — secure intake API URL
-- `VITE_OMNITUUM_X25519_PUB_HEX` — X25519 public key (hex)
-- `VITE_OMNITUUM_KYBER_PUB_B64` — Kyber public key (base64)
+No environment variables are needed.
+
+## Checks
+
+- `pnpm check:claims`: the copy lint for public wording.
+- `pnpm check:brand`: verifies the vendored brand files against `scripts/brand-allowlist.mjs`, and keeps colour on the design tokens.
+- `pnpm check:publication`: blocks private records and internal identifiers from outgoing commits.
+- `pnpm check:brand:selftest` and `pnpm check:publication:selftest`: negative controls for the two checks above.
 
 ## Repository Structure
 
 ```
 omnituum-marketing/
+├── index.html                   # Home page entry
+├── security/index.html          # /security/ entry
 ├── src/
-│   ├── App.tsx                  # Root component
-│   ├── main.tsx                 # React DOM mount
-│   ├── components/              # 19 React components
-│   │   ├── OmniPage.tsx         # Main page orchestrator
-│   │   ├── OmniHero.tsx         # Hero section
-│   │   ├── ThreatSection.tsx    # Problem messaging
-│   │   ├── SolutionSection.tsx  # Solution pitch
-│   │   ├── TechSection.tsx      # Technology deep-dive
-│   │   ├── PilotSection.tsx     # Pilot access signup
-│   │   └── ...                  # 13 more sections/modals
-│   ├── context/                 # Modal state management
-│   ├── hooks/                   # Custom hooks
-│   └── lib/                     # Intake client, env helpers
-├── public/                      # Favicons, brand assets, _redirects
-├── scripts/                     # Favicon generation
-└── dist/                        # Build output (Vite)
+│   ├── main.tsx                 # Home page mount
+│   ├── security-main.tsx        # /security/ mount
+│   ├── components/              # Page sections, header and footer
+│   ├── content/site.ts          # Shared wording: contact, status labels
+│   └── brand/v1/                # Vendored brand files (see PROVENANCE.json)
+├── public/                      # Favicons, share card, robots.txt, sitemap.xml
+└── scripts/                     # Claims, brand and publication checks; brand sync
 ```
 
 ## Tech Stack
 
-React 18 + TypeScript, Vite, Tailwind CSS, `@omnituum/secure-intake-client` for encrypted form submissions.
+React 18 + TypeScript, Vite, Tailwind CSS.
 
 ## License
 

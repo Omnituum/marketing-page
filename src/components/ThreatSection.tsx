@@ -1,79 +1,63 @@
 import { Clock, Wrench, Copy } from 'lucide-react';
 
 /*
- * The problem section, reframed from a threat forecast to an engineering
- * problem with a budget attached.
- *
- * "Today's encryption won't survive tomorrow's quantum computers" asks the buyer
- * to accept a prediction before they accept the offer — which §5 of the
- * guardrails explicitly forbids, along with quantum timelines and threat
- * inflation. Harvest-now-decrypt-later is the one exception the guardrails
- * allow, "because it is a present-tense risk about data already in flight and
- * stands on its own", and it is the only threat framing used here.
- *
- * The reasoning now runs off the reader's OWN retention requirement rather than
- * off any date: if something has to stay confidential for thirty years, the
- * interesting question is what protects it in year thirty. No timeline for a
- * cryptographically relevant quantum computer appears anywhere, and no
- * regulatory deadline is asserted — every date in the workspace is unverified
- * against a primary source (GTM-08).
+ * The problem. The only threat framing is the conditional statement in the
+ * subtitle, used exactly as worded in the claims register. No quantum
+ * timeline, no regulatory date, no statistic and no sector.
  */
 const problems = [
   {
     icon: Clock,
-    title: 'Harvest now, decrypt later',
+    title: 'Confidentiality is measured in years',
     description:
-      'Encrypted traffic can be recorded today and opened whenever the cryptography protecting it stops holding. The deadline is therefore set by how long your data must stay confidential — not by when anything gets invented.',
+      'The period that matters is how long the data must stay confidential. That is set by the data and the people responsible for it, not by a forecast.',
   },
   {
     icon: Wrench,
-    title: 'The cryptography ages faster than the application',
+    title: 'Cryptography ages faster than applications',
     description:
-      'You may need to replace important cryptography long before the systems using it are ready to be rewritten. That is an engineering-budget problem well before it is a cryptography problem.',
+      'Cryptography can need replacing well before the systems that use it are due to be rewritten. Migration is an engineering problem as much as a cryptographic one.',
   },
   {
     icon: Copy,
-    title: 'Every team solves it separately',
+    title: 'Separate answers to the same problem',
     description:
-      'Left alone, each product team picks its own primitives, key formats and envelopes. The result is duplicated work, incompatible data, and a migration that has to be done more than once.',
+      'When each team chooses its own primitives, key formats and envelopes, the result is duplicated work, incompatible data and migrations that have to be repeated.',
   },
 ];
 
-/** Data whose confidentiality requirement is measured in decades. */
+/** Kinds of data whose confidentiality requirement can last decades. */
 const LONG_LIVED = [
-  'Trade secrets',
-  'Health and genomic records',
-  'Privileged legal communications',
-  'Government and defence data',
+  'Personal records',
+  'Privileged communications',
+  'Trade secrets and research',
   'Identity material',
-  'Research and IP',
+  'Long-term archives and backups',
 ];
 
 export function ThreatSection() {
   return (
     <section id="threats" className="relative omni-seam omni-section-primary">
-      {/* Section separator top */}
-
+      {/* Former section id, kept so that existing links still land here. */}
+      <span id="use-cases" aria-hidden="true" />
       <div className="relative z-10 omni-container">
         <div className="omni-section-header">
           <span className="omni-eyebrow">The problem</span>
           <h2 className="omni-section-title">
-            The deadline is set by your data, not by the news
+            Confidentiality that has to outlast the cryptography
           </h2>
           <p className="omni-section-subtitle">
-            If information has to remain confidential for ten, twenty or thirty years, the migration
-            question arrives long before any particular machine does.
+            Data encrypted today can be recorded today and decrypted later if the algorithm
+            protecting its key exchange is broken. How much that matters depends on how long the
+            data must stay confidential.
           </p>
         </div>
 
         <div className="omni-card-grid omni-card-grid-3">
-          {problems.map((p, index) => (
-            <div
-              key={index}
-              className="omni-card omni-card-interactive rounded-xl p-6 flex flex-col"
-            >
+          {problems.map((p) => (
+            <div key={p.title} className="omni-card rounded-xl p-6 flex flex-col">
               <div className="omni-card-icon-block omni-card-icon-lg omni-card-icon-round bg-subtle border border-line-decorative">
-                <p.icon className="w-6 h-6 text-accent-icon" />
+                <p.icon className="w-6 h-6 text-accent-icon" aria-hidden="true" />
               </div>
               <h3 className="omni-card-title mt-5">{p.title}</h3>
               <p className="omni-card-body flex-grow mt-3">{p.description}</p>
@@ -83,7 +67,7 @@ export function ThreatSection() {
 
         <div className="mt-14 max-w-3xl mx-auto text-center">
           <p className="omni-mono text-xs uppercase tracking-widest text-fg-secondary mb-5">
-            Data with a decades-long confidentiality requirement
+            Data that can need to stay confidential for decades
           </p>
           <ul className="flex flex-wrap justify-center gap-2.5">
             {LONG_LIVED.map((item) => (

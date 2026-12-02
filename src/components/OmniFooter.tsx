@@ -1,17 +1,46 @@
-import { Mail, ExternalLink } from 'lucide-react';
-import { useRequestAccess } from '../context/RequestAccessContext';
+import { ExternalLink } from 'lucide-react';
 import lockupUrl from '../brand/v1/logo/omnituum-lockup-horizontal-dark.svg';
 import markUrl from '../brand/v1/logo/omnituum-mark-flat-dark.svg';
+import { NOT_FIPS, PRE_AUDIT } from '../content/site';
+import { homeHref, type SitePage } from './OmniNavbar';
 
-export function OmniFooter() {
-  const { handleRequestAccessClick } = useRequestAccess();
+const external = (label: string, href: string) => ({ label, href, external: true });
+
+export function OmniFooter({ page }: { page: SitePage }) {
+  const columns = [
+    {
+      title: 'Site',
+      links: [
+        { label: 'The problem', href: homeHref(page, '#threats') },
+        { label: 'Approach', href: homeHref(page, '#why') },
+        { label: 'Technology', href: homeHref(page, '#technology') },
+        { label: 'Security and assurance', href: page === 'home' ? 'security/' : './' },
+        { label: 'Contact', href: '#contact' },
+      ],
+    },
+    {
+      title: 'Specifications',
+      links: [
+        external('FIPS 203 (ML-KEM)', 'https://csrc.nist.gov/pubs/fips/203/final'),
+        external('FIPS 204 (ML-DSA)', 'https://csrc.nist.gov/pubs/fips/204/final'),
+        external('RFC 7748 (X25519)', 'https://www.rfc-editor.org/rfc/rfc7748'),
+      ],
+    },
+    {
+      title: 'Source',
+      links: [
+        external('pqc-shared on GitHub', 'https://github.com/omnituum/pqc-shared'),
+        external('pqc-shared on npm', 'https://www.npmjs.com/package/@omnituum/pqc-shared'),
+        external('pqc-shared releases', 'https://github.com/omnituum/pqc-shared/releases'),
+      ],
+    },
+  ];
 
   return (
-    // Always dark, whatever the page theme (dark home, light technical pages).
+    // Always dark, whatever the page theme (dark home, light /security/).
     <footer data-theme="dark" className="relative py-16 bg-canvas border-t border-line-decorative">
       <div className="omni-container">
-        <div className="grid md:grid-cols-4 gap-8 mb-12">
-          {/* Brand */}
+        <div className="grid md:grid-cols-5 gap-8 mb-12">
           <div className="md:col-span-2">
             {/* Horizontal lockup at its 84 px minimum with 1x clear space
                 (logo-usage.md). Where it cannot fit at that size, the mark
@@ -29,155 +58,41 @@ export function OmniFooter() {
                 <span className="font-semibold text-lg text-fg">Omnituum</span>
               </div>
             </div>
-            <p className="text-fg-secondary text-xs">
-              Omnituum is the cryptographic security layer powering the{' '}
-              <a
-                href="https://loggielabs.com"
-                className="text-link hover:text-accent-hover transition-colors"
-              >
-                Loggie platform
-              </a>
-              .
-            </p>
+            <p className="text-fg-secondary text-sm">Omnituum develops cryptographic libraries.</p>
           </div>
 
-          {/* Partnership */}
-          <div>
-            <h4 className="text-fg font-semibold mb-4">Partnership</h4>
-            <ul className="space-y-2">
-              <li>
-                <a
-                  href="#request-access"
-                  onClick={handleRequestAccessClick}
-                  className="text-fg-secondary hover:text-fg transition-colors text-sm flex items-center gap-1"
-                >
-                  Contact
-                  <Mail className="w-3 h-3" />
-                </a>
-              </li>
-              <li>
-                <a href="#technology" className="text-fg-secondary hover:text-fg transition-colors text-sm">
-                  Technology
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Technology / Standards */}
-          <div>
-            <h4 className="text-fg font-semibold mb-4">Technology</h4>
-            <p className="text-fg-secondary text-xs mb-2">Standards</p>
-            <ul className="space-y-2">
-              <li>
-                <a
-                  href="https://csrc.nist.gov/pubs/fips/203/final"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-fg-secondary hover:text-fg transition-colors text-sm flex items-center gap-1"
-                >
-                  NIST FIPS 203
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.rfc-editor.org/rfc/rfc7748"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-fg-secondary hover:text-fg transition-colors text-sm flex items-center gap-1"
-                >
-                  RFC 7748 (X25519)
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://csrc.nist.gov/pubs/fips/204/final"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-fg-secondary hover:text-fg transition-colors text-sm flex items-center gap-1"
-                >
-                  NIST FIPS 204
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              </li>
-              <li>
-                <span className="text-fg-secondary text-sm">ML-KEM-1024 · ML-DSA-65</span>
-              </li>
-            </ul>
-          </div>
-
-          {/* Resources */}
-          <div>
-            <h4 className="text-fg font-semibold mb-4">Resources</h4>
-            <ul className="space-y-2">
-              <li>
-                <a
-                  href="https://github.com/omnituum/pqc-shared"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-fg-secondary hover:text-fg transition-colors text-sm flex items-center gap-1"
-                >
-                  GitHub
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.npmjs.com/package/@omnituum/pqc-shared"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-fg-secondary hover:text-fg transition-colors text-sm flex items-center gap-1"
-                >
-                  npm
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/omnituum/pqc-shared/releases"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-fg-secondary hover:text-fg transition-colors text-sm flex items-center gap-1"
-                >
-                  Releases
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              </li>
-            </ul>
-          </div>
+          {columns.map((col) => (
+            <div key={col.title}>
+              <h2 className="text-fg font-semibold text-base mb-4">{col.title}</h2>
+              <ul className="space-y-2">
+                {col.links.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      {...('external' in link ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      className="text-fg-secondary hover:text-fg transition-colors text-sm inline-flex items-center gap-1"
+                    >
+                      {link.label}
+                      {'external' in link && <ExternalLink className="w-3 h-3" aria-hidden="true" />}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
-        {/* Legal clarity */}
-        <div className="mb-8 text-center space-y-2">
+        <div className="mb-8 text-center">
           <p className="text-fg-secondary text-xs max-w-2xl mx-auto">
-            Omnituum provides cryptographic software components implementing NIST-standardized algorithms.
-            It is not itself FIPS-validated, and the library is pre-audit.
+            {NOT_FIPS} {PRE_AUDIT}
           </p>
         </div>
 
-        {/* Bottom bar */}
         <div className="pt-8 border-t border-line-decorative">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <p className="text-fg-secondary text-sm">
               &copy; {new Date().getFullYear()} Omnituum. All rights reserved.
             </p>
-            <div className="flex items-center gap-6">
-              <a
-                href="https://loggielabs.com"
-                className="text-fg-secondary hover:text-fg transition-colors text-sm"
-              >
-                Loggie
-              </a>
-              <a
-                href="#request-access"
-                onClick={handleRequestAccessClick}
-                aria-label="Contact"
-                className="flex items-center justify-center min-w-target min-h-target text-fg-secondary hover:text-fg transition-colors"
-              >
-                <Mail className="w-5 h-5" aria-hidden="true" />
-              </a>
-            </div>
           </div>
         </div>
       </div>

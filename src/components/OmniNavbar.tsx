@@ -1,7 +1,13 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { useRequestAccess } from '../context/RequestAccessContext';
 import markUrl from '../brand/v1/logo/omnituum-mark-flat-dark.svg';
+
+export type SitePage = 'home' | 'security';
+
+/** Links resolve relative to the page, so the build works under any base path. */
+export function homeHref(page: SitePage, anchor: string) {
+  return page === 'home' ? anchor : `../${anchor}`;
+}
 
 /*
  * Top bar per design-system/components/navigation.md: 56 px, bg.surface with a
@@ -9,35 +15,34 @@ import markUrl from '../brand/v1/logo/omnituum-mark-flat-dark.svg';
  * (a lockup is never shrunk below its 84 px minimum). The header is always
  * dark (data-theme="dark"), whatever theme the page below uses.
  */
-export function OmniNavbar() {
+export function OmniNavbar({ page }: { page: SitePage }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { handleRequestAccessClick } = useRequestAccess();
 
   const navLinks = [
-    { label: 'Home', href: '#hero' },
-    { label: 'The problem', href: '#threats' },
-    { label: 'Where it fits', href: '#use-cases' },
-    { label: 'Architecture', href: '#technology' },
-    { label: 'Ecosystem', href: '#ecosystem' },
-    { label: 'In use', href: '#in-use' },
+    { label: 'The problem', href: homeHref(page, '#threats') },
+    { label: 'Approach', href: homeHref(page, '#why') },
+    { label: 'Technology', href: homeHref(page, '#technology') },
+    { label: 'Security', href: page === 'home' ? 'security/' : './', current: page === 'security' },
   ];
+  const contactHref = '#contact';
 
   return (
     <header data-theme="dark" className="fixed top-0 left-0 right-0 z-50 bg-surface border-b border-line-decorative">
       <a href="#main" className="omni-skip-link">Skip to main content</a>
       <nav aria-label="Primary" className="omni-container">
         <div className="flex items-center justify-between h-14">
-          <a href="#hero" className="flex items-center gap-2 min-h-touch text-fg">
+          <a href={page === 'home' ? '#hero' : '../'} className="flex items-center gap-2 min-h-touch text-fg">
             <img src={markUrl} alt="" width={32} height={32} className="w-8 h-8" />
             <span className="font-sans font-semibold text-lg">Omnituum</span>
           </a>
 
           <div className="hidden md:flex items-center gap-6">
-            {navLinks.map(link => (
+            {navLinks.map((link) => (
               <a
-                key={link.href}
+                key={link.label}
                 href={link.href}
-                className="omni-label text-fg-secondary hover:text-fg transition-colors"
+                aria-current={link.current ? 'page' : undefined}
+                className={`omni-label transition-colors ${link.current ? 'text-fg underline underline-offset-4' : 'text-fg-secondary hover:text-fg'}`}
               >
                 {link.label}
               </a>
@@ -45,9 +50,9 @@ export function OmniNavbar() {
           </div>
 
           <div className="hidden md:block">
-            <button type="button" onClick={handleRequestAccessClick} className="omni-btn omni-btn-secondary">
+            <a href={contactHref} className="omni-btn omni-btn-secondary">
               Contact
-            </button>
+            </a>
           </div>
 
           <button
@@ -66,26 +71,24 @@ export function OmniNavbar() {
       {mobileMenuOpen && (
         <div id="mobile-menu" className="md:hidden bg-surface border-t border-line-decorative">
           <div className="omni-container py-4 space-y-1">
-            {navLinks.map(link => (
+            {navLinks.map((link) => (
               <a
-                key={link.href}
+                key={link.label}
                 href={link.href}
+                aria-current={link.current ? 'page' : undefined}
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center min-h-touch omni-label text-fg-secondary hover:text-fg"
+                className={`flex items-center min-h-touch omni-label ${link.current ? 'text-fg' : 'text-fg-secondary hover:text-fg'}`}
               >
                 {link.label}
               </a>
             ))}
-            <button
-              type="button"
-              onClick={(e) => {
-                setMobileMenuOpen(false);
-                handleRequestAccessClick(e);
-              }}
+            <a
+              href={contactHref}
+              onClick={() => setMobileMenuOpen(false)}
               className="omni-btn omni-btn-secondary w-full mt-4"
             >
               Contact
-            </button>
+            </a>
           </div>
         </div>
       )}

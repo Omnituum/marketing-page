@@ -22,8 +22,9 @@
  *    the semantic --om-* roles through tailwind.config.js. The one exception is
  *    <meta name="theme-color">, which cannot read a custom property; its value
  *    must equal the Midnight primitive in the vendored tokens.css.
- * 3. Theme: <html data-theme="dark"> is static, and nothing toggles a .dark
- *    class. There is no theme switcher.
+ * 3. Theme: static per page, with no theme switcher. index.html carries
+ *    <html data-theme="dark">; security/index.html carries
+ *    <html data-theme="light">. Nothing toggles a .dark class.
  */
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
@@ -120,8 +121,10 @@ const midnight = (() => {
 const scanned = [
   ...walk('src').filter((p) => !p.startsWith('src/brand/') && /\.(tsx?|css)$/.test(p)),
   'index.html',
+  'security/index.html',
   'tailwind.config.js',
 ];
+const pages = { 'index.html': 'dark', 'security/index.html': 'light' };
 const palette = 'slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|white|black';
 const rules = [
   [/#[0-9A-Fa-f]{3,8}\b/g, 'raw hex colour'],
@@ -137,7 +140,7 @@ for (const p of scanned) {
     for (const [re, what] of rules) {
       re.lastIndex = 0;
       for (const m of line.matchAll(re)) {
-        const themeColor = p === 'index.html' && /<meta\s+name="theme-color"/.test(line) && what === 'raw hex colour';
+        const themeColor = p in pages && /<meta\s+name="theme-color"/.test(line) && what === 'raw hex colour';
         if (themeColor && midnight && m[0].toUpperCase() === midnight.toUpperCase()) continue;
         fail(`${p}:${i + 1}: ${what}: ${m[0]}`);
       }
@@ -146,8 +149,16 @@ for (const p of scanned) {
 }
 
 // ── 3. Theme ─────────────────────────────────────────────────────────────────
-const html = read('index.html').toString();
-if (!/<html[^>]*\sdata-theme="dark"/.test(html)) fail('index.html: <html> must carry data-theme="dark" statically');
+for (const [page, theme] of Object.entries(pages)) {
+  if (!existsSync(join(root, page))) {
+    fail(`${page} is missing`);
+    continue;
+  }
+  const html = read(page).toString();
+  if (!new RegExp(`<html[^>]*\\sdata-theme="${theme}"`).test(html)) {
+    fail(`${page}: <html> must carry data-theme="${theme}" statically`);
+  }
+}
 for (const p of scanned) {
   if (!existsSync(join(root, p))) continue;
   const s = read(p).toString();

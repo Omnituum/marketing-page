@@ -24,7 +24,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const SCAN = ['src', 'index.html'];
+const SCAN = ['src', 'index.html', 'security'];
 const CONTEXT = 140;
 
 /** [pattern, why, negations] — a match is forgiven if a negation is nearby. */

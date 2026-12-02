@@ -1,109 +1,21 @@
-import { Terminal, Copy, Check } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
-
-const codeExample = `import {
-  generateHybridIdentity,
-  hybridEncrypt,
-  hybridDecryptToString,
-  getPublicKeys
-} from '@omnituum/pqc-shared';
-
-const bob = await generateHybridIdentity('Bob');
-if (!bob) throw new Error('identity generation failed');
-
-const envelope = await hybridEncrypt(
-  'Hello',
-  getPublicKeys(bob)
-);
-
-const plaintext = await hybridDecryptToString(envelope, bob);`;
-
-/** Keywords, string literals and call sites, coloured by pattern. */
-const TOKEN = /(\b(?:import|from|const|await|throw|new|if)\b)|('[^']*')|([A-Za-z_$][\w$]*)(?=\()/g;
-
-function highlight(source: string) {
-  const out: ReactNode[] = [];
-  let last = 0;
-  let key = 0;
-  for (const m of source.matchAll(TOKEN)) {
-    const at = m.index ?? 0;
-    if (at > last) out.push(source.slice(last, at));
-    const cls = m[1] ? 'text-link' : m[2] ? 'text-fg' : 'text-fg-secondary';
-    out.push(
-      <span key={key++} className={cls}>
-        {m[0]}
-      </span>,
-    );
-    last = at + m[0].length;
-  }
-  out.push(source.slice(last));
-  return out;
-}
-
+/*
+ * Integration resources. No code sample: an executable example is shown only
+ * once it has been verified against the published package.
+ */
 export function DevSection() {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(codeExample);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
   return (
     <section id="developers" className="relative omni-seam omni-section-primary">
-
       <div className="relative z-10 omni-container omni-container-narrow">
-        {/* Section header with eyebrow */}
         <div className="omni-section-header">
           <span className="omni-eyebrow">Integration</span>
-          <h2 className="omni-section-title">
-            Developer-friendly API
-          </h2>
+          <h2 className="omni-section-title">Integration resources</h2>
           <p className="omni-section-subtitle">
-            Integrate post-quantum encryption into your application with a simple, intuitive API.
+            Documentation and source for the published package,{' '}
+            <span className="omni-mono">@omnituum/pqc-shared</span>.
           </p>
         </div>
 
-        {/* Code block - clearly separated with overflow handling */}
-        <div className="omni-card rounded-xl overflow-hidden shadow-lg">
-          {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-line-decorative">
-            <div className="flex items-center gap-2">
-              <Terminal className="w-4 h-4 text-accent-icon" />
-              <span className="text-sm text-fg-secondary">@omnituum/pqc-shared</span>
-            </div>
-            <button
-              onClick={handleCopy}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs text-fg-secondary hover:text-fg transition-colors rounded bg-surface hover:bg-hover"
-            >
-              {copied ? (
-                <>
-                  <Check className="w-3 h-3" />
-                  Copied
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3 h-3" />
-                  Copy
-                </>
-              )}
-            </button>
-          </div>
-
-          {/* Code — rendered from `codeExample`, the single source of truth.
-              It used to be hand-written JSX duplicating that string, which meant
-              the Copy button could hand a developer different code from the one
-              on screen. Highlighting is applied by pattern, not by hand. */}
-          <pre className="p-4 omni-code-scroll text-sm">
-            <code className="text-fg">{highlight(codeExample)}</code>
-          </pre>
-        </div>
-
-        {/* Requirements a consumer hits on their first install: browsers expose
-            WebCrypto only in a secure context, Node 18's WebCrypto polyfill was
-            removed when it went end-of-life, and the library has never been
-            externally reviewed. */}
-        <div className="mt-8 omni-card rounded-xl p-6 md:p-7">
+        <div className="omni-card rounded-xl p-6 md:p-7">
           <h3 className="omni-mono text-xs uppercase tracking-widest text-fg-secondary mb-5">
             Before you install
           </h3>
@@ -117,44 +29,40 @@ export function DevSection() {
               </dd>
             </div>
             <div>
-              <dt className="text-fg font-medium">Node 20 or newer</dt>
+              <dt className="text-fg font-medium">Pre-audit, not FIPS-validated</dt>
               <dd className="text-fg-secondary mt-1 leading-relaxed">
-                Node 18 reached end-of-life and its WebCrypto polyfill has been removed. Deno, Bun
-                and Cloudflare Workers expose <span className="omni-mono">globalThis.crypto</span>{' '}
-                natively.
+                Omnituum&apos;s libraries are pre-audit. No outside firm has reviewed them.
+                Omnituum is not FIPS-validated: implementing a standardized algorithm confers no
+                validation status.
               </dd>
             </div>
             <div>
-              <dt className="text-fg font-medium">Pre-audit</dt>
+              <dt className="text-fg font-medium">Tests</dt>
               <dd className="text-fg-secondary mt-1 leading-relaxed">
-                No outside firm has reviewed this code. It ships golden test vectors for regression
-                detection, and it is not FIPS-validated — implementing a standardized algorithm
-                confers no validation status.
+                <span className="omni-mono">pqc-shared</span> has an automated test suite and a
+                continuous-integration workflow.
               </dd>
             </div>
           </dl>
         </div>
 
-        {/* Package links - separated from code block */}
-        <div className="mt-16 omni-card rounded-xl p-8 md:p-10">
-          <div className="flex flex-wrap justify-center gap-4">
-            <a
-              href="https://www.npmjs.com/package/@omnituum/pqc-shared"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="omni-btn omni-btn-secondary"
-            >
-              npm @omnituum/pqc-shared
-            </a>
-            <a
-              href="https://github.com/omnituum/pqc-shared"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="omni-btn omni-btn-secondary"
-            >
-              GitHub Repository
-            </a>
-          </div>
+        <div className="mt-10 flex flex-wrap justify-center gap-4">
+          <a
+            href="https://www.npmjs.com/package/@omnituum/pqc-shared"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="omni-btn omni-btn-secondary"
+          >
+            npm: @omnituum/pqc-shared
+          </a>
+          <a
+            href="https://github.com/omnituum/pqc-shared"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="omni-btn omni-btn-secondary"
+          >
+            Source on GitHub
+          </a>
         </div>
       </div>
     </section>

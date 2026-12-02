@@ -25,7 +25,7 @@ const sha256 = (b) => createHash('sha256').update(b).digest('hex');
 
 function freshCopy() {
   const dir = mkdtempSync(join(tmpdir(), 'check-brand-selftest-'));
-  for (const p of ['src', 'public', 'index.html', 'tailwind.config.js']) cpSync(join(site, p), join(dir, p), { recursive: true });
+  for (const p of ['src', 'public', 'index.html', 'security', 'tailwind.config.js']) cpSync(join(site, p), join(dir, p), { recursive: true });
   return dir;
 }
 const check = (root) => spawnSync(node, [join(here, 'check-brand.mjs'), '--root', root], { encoding: 'utf8' });
@@ -92,6 +92,20 @@ control('path traversal in a manifest destination', 'FAIL', (r) => {
   const p = prov(r);
   p.files[0].destination_path = 'src/brand/v1/../../index.html';
   writeProv(r, p);
+});
+
+control('security page not on the light theme', 'FAIL', (r) => {
+  const f = join(r, 'security/index.html');
+  writeFileSync(f, readFileSync(f, 'utf8').replace('data-theme="light"', 'data-theme="dark"'));
+});
+control('security page missing', 'FAIL', (r) => unlinkSync(join(r, 'security/index.html')));
+control('home page not on the dark theme', 'FAIL', (r) => {
+  const f = join(r, 'index.html');
+  writeFileSync(f, readFileSync(f, 'utf8').replace('data-theme="dark"', 'data-theme="light"'));
+});
+control('raw colour in the security page', 'FAIL', (r) => {
+  const f = join(r, 'security/index.html');
+  writeFileSync(f, readFileSync(f, 'utf8').replace('</head>', '<style>body{color:#123456}</style></head>'));
 });
 
 // sync-brand controls (optional; need the brand repository, read only).
