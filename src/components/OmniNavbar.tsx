@@ -57,7 +57,7 @@ export function OmniNavbar() {
               className="px-6 py-2.5 bg-omni-violet hover:bg-omni-violet/80
                          text-white font-medium rounded-lg transition-all"
             >
-              Plan a pilot
+              Contact
             </button>
           </div>
 
@@ -93,7 +93,7 @@ export function OmniNavbar() {
               className="block w-full text-center px-6 py-3 bg-omni-violet hover:bg-omni-violet/80
                          text-white font-medium rounded-lg transition-all mt-4"
             >
-              Plan a pilot
+              Contact
             </button>
           </div>
         </div>

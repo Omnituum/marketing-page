@@ -9,7 +9,6 @@ import { SolutionSection } from './SolutionSection';
 import { SubstrateSection } from './SubstrateSection';
 import { WhySection } from './WhySection';
 import { TechSection } from './TechSection';
-import { HowItWorksSection } from './HowItWorksSection';
 import { FeaturesSection } from './FeaturesSection';
 import { EcosystemSection } from './EcosystemSection';
 import { TrustSection } from './TrustSection';
@@ -46,7 +45,6 @@ export default function OmniPage() {
           {/* Then how it works. */}
           <SolutionSection />
           <TechSection />
-          <HowItWorksSection />
           <FeaturesSection />
           <EcosystemSection />
           <ProofInProductionSection />

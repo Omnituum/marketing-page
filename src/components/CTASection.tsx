@@ -25,11 +25,8 @@ export function CTASection() {
 
       <div className="relative z-10 omni-container omni-container-narrow text-center">
         <h2 className="text-4xl sm:text-5xl font-bold text-white mb-8 leading-tight">
-          Ready to future-proof your security?
+          Questions about post-quantum migration?
         </h2>
-        <p className="text-xl text-gray-400 mb-12 max-w-2xl mx-auto leading-relaxed">
-          Join our pilot program to integrate post-quantum encryption into your infrastructure.
-        </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
           <button
@@ -37,7 +34,7 @@ export function CTASection() {
             className="omni-btn omni-btn-lg bg-omni-violet/90 hover:bg-omni-violet
                        text-white font-semibold"
           >
-            Partner With Omnituum
+            Contact
             <ArrowRight className="w-5 h-5" />
           </button>
           <a

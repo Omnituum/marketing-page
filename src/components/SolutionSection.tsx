@@ -14,7 +14,7 @@ const steps = [
   {
     icon: Lock,
     label: 'Hybrid-Sealed Payload',
-    description: 'Secure against future threats',
+    description: 'Encrypted with X25519 and ML-KEM-1024 together',
   },
 ];
 
@@ -29,7 +29,7 @@ export function SolutionSection() {
             Hybrid encryption, browser-native
           </h2>
           <p className="omni-section-subtitle">
-            Omnituum combines classical cryptography with post-quantum algorithms for defense in depth.
+            Omnituum combines classical cryptography with post-quantum algorithms.
           </p>
         </div>
 

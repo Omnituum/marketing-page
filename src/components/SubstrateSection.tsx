@@ -4,7 +4,7 @@ const isItems = [
   'A cryptographic security layer (not an app, not a network)',
   'Focused on post-quantum encryption primitives',
   'Designed for browser-native and embedded environments',
-  'Built for long-lived systems (10-30 year horizons)',
+  'Intended for systems with long confidentiality requirements',
 ];
 
 const isNotItems = [

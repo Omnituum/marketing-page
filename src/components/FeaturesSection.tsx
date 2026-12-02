@@ -4,7 +4,7 @@ const features = [
   {
     icon: Cloud,
     title: 'Zero Infrastructure',
-    description: 'The browser core needs no servers or cloud dependencies. Server-side packages run in your infrastructure, under your keys.',
+    description: 'The browser core needs no servers or cloud dependencies. Two Omnituum packages are on npm: pqc-shared and noise-kyber. The other packages are not published.',
   },
   {
     icon: Globe,
@@ -14,7 +14,7 @@ const features = [
   {
     icon: Layers,
     title: 'Hybrid Security',
-    description: 'Classical + post-quantum algorithms combined. Defense in depth by design.',
+    description: 'Classical and post-quantum algorithms combined.',
   },
   {
     icon: Code,
@@ -25,7 +25,7 @@ const features = [
 
 export function FeaturesSection() {
   return (
-    <section className="relative omni-seam omni-section-primary omni-substrate material-noise">
+    <section id="how-it-works" className="relative omni-seam omni-section-primary omni-substrate material-noise">
 
       <div className="relative z-10 omni-container">
         {/* Section header with eyebrow */}

@@ -49,11 +49,6 @@ export function OmniHero() {
             post-quantum cryptography.
           </p>
 
-          <p className="text-base text-gray-400 max-w-2xl mb-5 leading-relaxed">
-            Your server keys stay in your infrastructure or KMS. Your users' private keys stay on
-            their devices. Omnituum does not become another custodian you have to trust.
-          </p>
-
           <p className="text-base text-gray-400 max-w-2xl mb-10 leading-relaxed">
             Begin the transition on the systems that need it now, without waiting for the rest of
             your stack to be rewritten.
@@ -65,7 +60,7 @@ export function OmniHero() {
               className="omni-btn omni-btn-lg bg-omni-violet/90 hover:bg-omni-violet
                          text-white font-medium justify-center"
             >
-              Plan a post-quantum pilot
+              Contact
               <ArrowRight className="w-4 h-4" />
             </button>
             <a
@@ -82,7 +77,7 @@ export function OmniHero() {
               claim above rests on standardized primitives. */}
           <div className="omni-chip inline-flex flex-wrap gap-x-2 gap-y-1">
             <span className="omni-mono text-xs text-gray-300 tracking-tight">
-              X25519 + ML-KEM-1024 · ML-DSA-65 · browser and server · zero custody
+              X25519 + ML-KEM-1024 · ML-DSA-65 · browser and server
             </span>
           </div>
           <p className="omni-mono text-[0.6875rem] uppercase tracking-widest text-gray-400 mt-3">
@@ -90,9 +85,6 @@ export function OmniHero() {
           </p>
 
           <div className="flex flex-wrap items-center gap-6 text-sm mt-8">
-            <a href="https://studio.omnituum.com" className="text-gray-400 hover:text-white transition-colors">
-              PQC Studio
-            </a>
             <a
               href="https://github.com/omnituum/pqc-shared"
               target="_blank"

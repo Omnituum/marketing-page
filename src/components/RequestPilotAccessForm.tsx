@@ -18,15 +18,6 @@ const timelineOptions = [
   { value: '90+', label: '90+ days' },
 ];
 
-const complianceOptions = [
-  { value: 'hipaa', label: 'HIPAA' },
-  { value: 'cjis', label: 'CJIS' },
-  { value: 'finra', label: 'FINRA' },
-  { value: 'fedramp', label: 'FedRAMP' },
-  { value: 'soc2', label: 'SOC 2' },
-  { value: 'gov', label: 'Government' },
-];
-
 interface RequestPilotAccessFormProps {
   /** Called after successful form submission */
   onSuccess?: () => void;
@@ -79,15 +70,6 @@ export function RequestPilotAccessForm({
     }
   };
 
-  const handleComplianceChange = (value: string) => {
-    setFormData(prev => ({
-      ...prev,
-      compliance: prev.compliance.includes(value)
-        ? prev.compliance.filter(c => c !== value)
-        : [...prev.compliance, value],
-    }));
-  };
-
   const resetForm = () => {
     setIsSubmitted(false);
     setSubmitError(null);
@@ -112,10 +94,7 @@ export function RequestPilotAccessForm({
           Request Submitted
         </h3>
         <p className="text-gray-400 text-sm mb-4 max-w-xs mx-auto">
-          Your pilot access request has been securely submitted.
-        </p>
-        <p className="text-gray-500 text-xs mb-6 max-w-xs mx-auto">
-          We typically respond within 1–2 business days to schedule a scoping call.
+          Your request has been submitted.
         </p>
 
         <button
@@ -214,29 +193,6 @@ export function RequestPilotAccessForm({
         </select>
       </div>
 
-      {/* Compliance */}
-      <div className="omni-form-group">
-        <label className="omni-form-label">
-          Compliance Requirements (optional)
-        </label>
-        <div className="flex flex-wrap gap-2.5">
-          {complianceOptions.map((opt) => (
-            <button
-              key={opt.value}
-              type="button"
-              onClick={() => handleComplianceChange(opt.value)}
-              className={`px-4 py-2 text-sm rounded-full border transition-colors omni-tap-target ${
-                formData.compliance.includes(opt.value)
-                  ? 'bg-omni-violet/20 border-omni-violet text-omni-violet'
-                  : 'bg-omni-dark border-gray-700 text-gray-400 hover:border-gray-600'
-              }`}
-            >
-              {opt.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
       {/* Error message */}
       {submitError && (
         <div className="flex items-start gap-3 p-4 rounded-lg bg-red-500/10 border border-red-500/20">
@@ -255,19 +211,15 @@ export function RequestPilotAccessForm({
         {isSubmitting ? (
           <>
             <Loader2 className="w-5 h-5 animate-spin" />
-            Encrypting & Submitting...
+            Sending…
           </>
         ) : (
           <>
-            Request Pilot Access
+            Send
             <ArrowRight className="w-5 h-5" />
           </>
         )}
       </button>
-
-      <p className="text-gray-500 text-xs text-center pt-2">
-        Your request is encrypted end-to-end before leaving your browser.
-      </p>
     </form>
   );
 }

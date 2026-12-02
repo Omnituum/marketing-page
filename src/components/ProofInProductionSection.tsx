@@ -24,7 +24,7 @@ const INTEGRATIONS = [
   },
   {
     pkg: '@omnituum/noise-kyber',
-    role: 'Device pairing — a Noise XX handshake with a hybrid KEM and QR binding.',
+    role: 'Device pairing.',
   },
   {
     pkg: '@omnituum/envelope-registry',

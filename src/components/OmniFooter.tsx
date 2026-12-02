@@ -17,10 +17,6 @@ export function OmniFooter() {
                 className="h-11 w-auto"
               />
             </div>
-            <p className="text-gray-400 text-sm mb-4 max-w-md">
-              Post-quantum cryptographic security for the modern web. End-to-end encryption
-              with quantum-resistant keys — available through select pilot partnerships.
-            </p>
             <p className="text-gray-500 text-xs">
               Omnituum is the cryptographic security layer powering the{' '}
               <a
@@ -37,11 +33,6 @@ export function OmniFooter() {
           <div>
             <h4 className="text-white font-semibold mb-4">Partnership</h4>
             <ul className="space-y-2">
-              <li>
-                <a href="#pilot" className="text-gray-400 hover:text-white transition-colors text-sm">
-                  Pilot Program
-                </a>
-              </li>
               <li>
                 <a
                   href="#request-access"
@@ -150,9 +141,6 @@ export function OmniFooter() {
           <p className="text-gray-600 text-xs max-w-2xl mx-auto">
             Omnituum provides cryptographic software components implementing NIST-standardized algorithms.
             It is not itself FIPS-validated, and the library is pre-audit.
-          </p>
-          <p className="text-gray-600 text-xs max-w-2xl mx-auto">
-            Omnituum does not provide custodial services, data hosting, or access to user keys.
           </p>
         </div>
 

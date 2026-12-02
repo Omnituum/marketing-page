@@ -6,7 +6,7 @@ import { HeartPulse, Scale, Landmark, Building2, Boxes } from 'lucide-react';
  *
  * That distinction is load-bearing. Naming HIPAA, GLBA, CJIS or FedRAMP here
  * would imply a certification Omnituum does not hold and would violate
- * guardrail §1 and §3 — the copy lint fails the build on any of those words.
+ * guardrail §1 and §3.
  * What is defensible is the observation a buyer already accepts: some data has
  * to stay confidential for longer than the cryptography currently protecting it
  * can be trusted to last.
@@ -18,7 +18,7 @@ const useCases = [
   {
     icon: HeartPulse,
     sector: 'Healthcare and research',
-    body: 'Records, genomic data and research material that stay sensitive for decades — protected without routing patient keys or plaintext through another vendor.',
+    body: 'Records, genomic data and research material that stay sensitive for decades.',
   },
   {
     icon: Scale,
@@ -28,12 +28,12 @@ const useCases = [
   {
     icon: Landmark,
     sector: 'Finance',
-    body: 'Hybrid protection introduced into sensitive workflows while keys stay under the operational control and KMS you already run.',
+    body: 'Hybrid protection introduced into sensitive workflows.',
   },
   {
     icon: Building2,
     sector: 'Government and critical infrastructure',
-    body: 'Modernize the cryptography in long-lived systems without replacing the application or introducing a new custody boundary.',
+    body: 'Modernize the cryptography in long-lived systems without replacing the application.',
   },
   {
     icon: Boxes,

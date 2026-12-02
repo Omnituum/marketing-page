@@ -30,7 +30,7 @@ const packages: Array<{
     name: '@omnituum/noise-kyber',
     status: 'npm',
     description:
-      'Post-quantum device pairing — a Noise XX handshake with hybrid KEM, QR-code binding, and human-verifiable auth codes.',
+      'Device pairing.',
     href: 'https://www.npmjs.com/package/@omnituum/noise-kyber',
   },
   {
@@ -67,7 +67,7 @@ const packages: Array<{
     name: '@omnituum/pqc-ble',
     status: 'Experimental',
     description:
-      'BLE mesh envelope toolkit — chunked, padded, relay-safe post-quantum encrypted messaging between devices.',
+      'BLE mesh envelope toolkit — chunked, padded post-quantum encrypted messaging between devices.',
   },
 ];
 
@@ -79,7 +79,7 @@ export function EcosystemSection() {
         <div className="omni-section-header">
           <span className="omni-eyebrow">Ecosystem</span>
           <h2 className="omni-section-title">
-            One reviewed layer, not six in-house versions
+            One shared layer, not six in-house versions
           </h2>
           <p className="omni-section-subtitle">
             A family of packages built on the same hybrid core and the same envelope formats — from

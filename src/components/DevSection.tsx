@@ -100,11 +100,10 @@ export function DevSection() {
           </pre>
         </div>
 
-        {/* Requirements a consumer hits on their first install. All three are
-            documented in pqc-shared's own README and none of them were on this
-            page: the secure-context rule is a hard requirement rather than a
-            degradation, Node 18's WebCrypto polyfill was removed when it went
-            end-of-life, and the library has never been externally reviewed. */}
+        {/* Requirements a consumer hits on their first install: browsers expose
+            WebCrypto only in a secure context, Node 18's WebCrypto polyfill was
+            removed when it went end-of-life, and the library has never been
+            externally reviewed. */}
         <div className="mt-8 omni-card rounded-xl p-6 md:p-7">
           <h3 className="omni-mono text-xs uppercase tracking-widest text-omni-teal mb-5">
             Before you install
@@ -113,11 +112,9 @@ export function DevSection() {
             <div>
               <dt className="text-white font-medium">Browsers need a secure context</dt>
               <dd className="text-gray-400 mt-1 leading-relaxed">
-                The vault and <span className="omni-mono">.oqe</span> file APIs call WebCrypto,
-                which browsers expose only over <span className="omni-mono">https://</span> or{' '}
-                <span className="omni-mono">localhost</span>. Elsewhere they throw{' '}
-                <span className="omni-mono">SecureContextRequiredError</span>. This is a hard
-                requirement, not a degradation.
+                Browsers expose WebCrypto only in a secure context (
+                <span className="omni-mono">https://</span> or{' '}
+                <span className="omni-mono">localhost</span>).
               </dd>
             </div>
             <div>
@@ -139,33 +136,9 @@ export function DevSection() {
           </dl>
         </div>
 
-        {/* Open Source & Pilots - separated from code block */}
+        {/* Package links - separated from code block */}
         <div className="mt-16 omni-card rounded-xl p-8 md:p-10">
-          <h3 className="text-lg font-semibold text-white mb-8 text-center">Open Source &amp; Pilots</h3>
-          <div className="omni-card-grid omni-card-grid-3 mb-8">
-            <div className="text-center p-5 rounded-xl bg-green-500/10 border border-green-500/20">
-              <span className="text-green-400 font-medium">Open source</span>
-              <p className="text-gray-400 text-sm mt-2">Core cryptographic primitives (Omnituum substrate)</p>
-            </div>
-            <div className="text-center p-5 rounded-xl bg-omni-violet/10 border border-omni-violet/20">
-              <span className="text-omni-violet font-medium">Pilot access</span>
-              <p className="text-gray-400 text-sm mt-2">Deployment guidance, audits, integration support</p>
-            </div>
-            <div className="text-center p-5 rounded-xl bg-gray-500/10 border border-gray-500/20">
-              <span className="text-gray-400 font-medium">Closed</span>
-              <p className="text-gray-500 text-sm mt-2">Product semantics, workflows, governance, operational systems</p>
-            </div>
-          </div>
-          <p className="text-gray-400 text-center mb-8">
-            Open source enables review. Pilots enable real-world deployment.
-          </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <a
-              href="https://studio.omnituum.com/"
-              className="px-5 py-2.5 text-sm font-medium text-omni-teal hover:text-white transition-colors border border-omni-teal/30 rounded-xl hover:bg-omni-teal/10"
-            >
-              PQC Demo App
-            </a>
             <a
               href="https://www.npmjs.com/package/@omnituum/pqc-shared"
               target="_blank"

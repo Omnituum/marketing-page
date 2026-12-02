@@ -5,28 +5,28 @@ const algorithms = [
     icon: Cpu,
     name: 'ML-KEM-1024',
     subtitle: 'Kyber · FIPS 203',
-    description: 'NIST-standardized lattice-based key encapsulation at the highest security level. Quantum-resistant.',
+    description: 'NIST-standardized lattice-based key encapsulation (FIPS 203), parameter set ML-KEM-1024.',
     badge: 'Post-Quantum',
   },
   {
     icon: Layers,
     name: 'X25519',
     subtitle: 'Curve25519',
-    description: 'Battle-tested elliptic curve Diffie-Hellman. Proven security against classical attacks.',
+    description: 'Elliptic-curve Diffie-Hellman key agreement over Curve25519.',
     badge: 'Classical',
   },
   {
     icon: ShieldCheck,
     name: 'Hybrid Mode',
-    subtitle: 'Defense in Depth',
-    description: 'Both key exchanges combined — an attacker must break both. If either remains secure, your data stays protected.',
+    subtitle: 'X25519 + ML-KEM',
+    description: 'The current hybrid key-wrap in pqc-shared requires both the X25519 secret and the ML-KEM secret to recover a key.',
     badge: 'Combined',
   },
   {
     icon: PenLine,
     name: 'ML-DSA-65',
     subtitle: 'Dilithium · FIPS 204',
-    description: 'NIST-standardized lattice-based digital signatures for quantum-resistant authentication and attestation.',
+    description: 'NIST-standardized lattice-based digital signatures (FIPS 204), parameter set ML-DSA-65.',
     badge: 'Post-Quantum',
   },
 ];
@@ -43,7 +43,7 @@ export function TechSection() {
             Cryptographic foundation
           </h2>
           <p className="omni-section-subtitle">
-            Implements NIST-standardized algorithms on proven cryptographic primitives.
+            Implements NIST-standardized algorithms.
           </p>
         </div>
 

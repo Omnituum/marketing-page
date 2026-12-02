@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 const nonObviousProblems = [
   'Algorithms ≠ systems. Correct primitives do not guarantee correct systems.',
   'PQC failures will come from composition errors, not broken math.',
-  'Browser-native, zero-custody, hybrid envelopes are not trivial to operationalize correctly.',
+  'Browser-native hybrid envelopes are not trivial to operationalize correctly.',
 ];
 
 export function WhySection() {
@@ -39,12 +39,8 @@ export function WhySection() {
               decisions.
             </p>
             <p className="text-gray-300 leading-relaxed">
-              Omnituum exists to isolate the cryptographic layer, make it auditable and verifiable,
+              Omnituum exists to isolate the cryptographic layer, make it reviewable,
               and allow higher-level systems to evolve without re-implementing or re-trusting primitives.
-            </p>
-            <p className="text-gray-400 leading-relaxed">
-              The goal is not novelty, but durability: cryptography that can be reviewed today and still
-              be defensible decades from now.
             </p>
           </div>
         </div>
