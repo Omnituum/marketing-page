@@ -40,8 +40,8 @@ export function OmniFooter({ page }: { page: SitePage }) {
     // Always dark, whatever the page theme (dark home, light /security/).
     <footer data-theme="dark" className="relative py-16 bg-canvas border-t border-line-decorative">
       <div className="omni-container">
-        <div className="grid md:grid-cols-5 gap-8 mb-12">
-          <div className="md:col-span-2">
+        <div className="grid gap-8 mb-12 sm:grid-cols-3 xl:grid-cols-5">
+          <div className="sm:col-span-3 xl:col-span-2">
             {/* Horizontal lockup at its 84 px minimum with 1x clear space
                 (logo-usage.md). Where it cannot fit at that size, the mark
                 alone with the name as text; a lockup is never shrunk. */}
@@ -51,7 +51,7 @@ export function OmniFooter({ page }: { page: SitePage }) {
                 alt="Omnituum, Cryptographic Resilience Platform"
                 width={387}
                 height={84}
-                className="hidden sm:block h-[84px] w-auto m-4 ml-0"
+                className="hidden sm:block h-[84px] w-auto max-w-none m-4 ml-0"
               />
               <div className="flex sm:hidden items-center gap-2">
                 <img src={markUrl} alt="" width={32} height={32} className="w-8 h-8" />

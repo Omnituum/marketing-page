@@ -14,7 +14,13 @@
  * difference. The claim is the kind of thing that ends a procurement
  * conversation permanently — which is why it is worth a build gate.
  *
- * Run: node scripts/check-claims.mjs   (wired into `pnpm build`)
+ * Run: node scripts/check-claims.mjs [--root <site-root>]   (wired into `pnpm build`)
+ * Self-test: node scripts/check-claims.selftest.mjs
+ *
+ * What a lint cannot establish: whether a sentence is TRUE. It matches known
+ * bad phrasings, and a negation anywhere in the surrounding window forgives a
+ * match. Text inside images, paraphrases and new kinds of claims are not
+ * caught. Evidence-based human review of every public sentence stays mandatory.
  *
  * Prefer adding a NEGATION over an exemption, and never weaken a rule to make a
  * line pass. If the copy cannot be made true, the copy goes.
@@ -23,8 +29,11 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
-const ROOT = new URL('..', import.meta.url).pathname;
-const SCAN = ['src', 'index.html', 'security'];
+const rootArg = process.argv.indexOf('--root');
+const ROOT = rootArg > 0 ? join(process.argv[rootArg + 1], '/') : new URL('..', import.meta.url).pathname;
+// Everything that ships or is shown publicly: both pages, their source, public
+// files, and the repository documents a visitor to the public repo reads.
+const SCAN = ['src', 'index.html', 'security', 'public', 'README.md', 'SECURITY.md', 'package.json'];
 const CONTEXT = 140;
 
 /** [pattern, why, negations] — a match is forgiven if a negation is nearby. */
@@ -77,6 +86,40 @@ const BANNED = [
     'the library is pre-audit; no outside firm has reviewed it',
     [/\bpre-audit\b|\bnot\b|\bno\b|\bnever\b/i]],
 
+  // ── Independent assurance and compliance ──────────────────────────────
+  [/\b(independently (reviewed|validated|audited|verified|assessed)|third[- ]party (audit|review|assessment)|externally (reviewed|validated)|penetration[- ]tested|pen[- ]tested)\b/i,
+    'no outside party has reviewed or validated Omnituum software', [/\bnot\b|\bno\b|\bpre-audit\b/i]],
+  [/\b(certified|certification)\b/i, 'nothing is certified', [/\bnot\b|\bno\b/i]],
+  [/\b(HIPAA|FedRAMP|PCI[- ]DSS|SOC ?2|ISO ?27001|GDPR|CMMC)\b/,
+    'compliance-regime names invite an inference of compliance support', []],
+
+  // ── Quantum and hybrid guarantees ─────────────────────────────────────
+  [/\b(post-quantum secure|quantum[- ]secure|secure against (quantum|future)|protect(s|ed)? against quantum|future[- ]proof(ed)?)\b/i,
+    'no warranty of resistance to future or quantum attack', [/\bnot\b|\bnever\b|\bno\b/i]],
+  [/\b(if either (algorithm|key|secret)|either (algorithm|key|secret) (is broken|remains secure|stays secure)|always hybrid|all (omnituum |your )?data (is|stays|remains) (protected|secure))\b/i,
+    'hybrid properties are format-specific; never generalize them', []],
+
+  // ── Custody and production readiness ──────────────────────────────────
+  [/\b(zero[- ]custody|non[- ]custodial|keys never leave|we never (see|hold|access|store) your keys)\b/i,
+    'no custody guarantee is supported', []],
+  [/\b(production[- ](ready|grade)|enterprise[- ]grade|battle[- ]tested|not experimental|proven in production)\b/i,
+    'pre-audit software; no production-readiness claim', []],
+
+  // ── Capabilities and commercial offers that are not approved ──────────
+  [/\b(crypto[- ]?agility platform|cryptographically agile|automated (discovery|inventory|migration)|(discover|assess|migrate|monitor)\s*[·,/→>|-]+\s*(discover|assess|migrate|monitor)|we (will )?migrate)\b/i,
+    'migration-platform capabilities are not available', []],
+  [/\b(pilot (program|access|partner\w*)|free (trial|scan|assessment|consultation)|pricing|readiness assessment|book a (call|demo|meeting)|schedule a (call|demo|meeting)|request (access|a demo)|service[- ]level|SLA|guarantee[ds]?)\b|\$\s?\d|\bwithin \d+\s*(business )?(hours|days)\b|\b\d+[- ](hour|day) (acknowledg|response|fix)/i,
+    'no commercial offer, price, pilot or service commitment is approved', []],
+
+  // ── Privacy and email handling ────────────────────────────────────────
+  [/\b(end[- ]to[- ]end|encrypted (email|e-mail|submission|inquir\w*)|securely (submitted|transmitted)|(we|omnituum) (will )?(never|do not|don't) (store|share|sell|retain|read)|delet(e|ed|es) (after|within)|retain(ed)? for \d|sets no cookies|no cookies|cookie[- ]free|zero[- ]knowledge)\b/i,
+    'state only verified application behaviour; email handling is not defined', []],
+
+  // ── Withheld or removed content ───────────────────────────────────────
+  [/\bLoggie\b/, 'the Loggie integration statement is withheld pending its operator decision', []],
+  [/from\s+['"]@omnituum\/|require\(\s*['"]@omnituum\/|\b(generateHybridIdentity|hybridEncrypt|hybridDecrypt\w*|getPublicKeys)\s*\(/,
+    'executable examples are shown only once verified against the published package', []],
+
   // ── Retired brand ─────────────────────────────────────────────────────
   [/(?<![A-Za-z-])Omni(?![A-Za-z-])/,
     '"Omni" is the retired short form — the brand is Omnituum', []],
@@ -93,7 +136,7 @@ function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
     if (statSync(p).isDirectory()) walk(p, out);
-    else if (/\.(tsx?|html)$/.test(name)) out.push(p);
+    else if (/\.(tsx?|html|md|txt|xml)$/.test(name)) out.push(p);
   }
   return out;
 }
@@ -112,7 +155,12 @@ for (const target of SCAN) {
 let failures = 0;
 
 for (const file of files) {
-  const stripped = stripComments(readFileSync(file, 'utf8'));
+  // Code comments are not public copy; in prose, data and markdown files a
+  // "//" is part of a URL, so only HTML comments are removed there.
+  const raw = readFileSync(file, 'utf8');
+  const stripped = /\.(tsx?|html)$/.test(file)
+    ? stripComments(raw)
+    : raw.replace(/<!--[\s\S]*?-->/g, (m) => m.replace(/[^\n]/g, ' '));
 
   const lineStarts = [];
   let flat = '';

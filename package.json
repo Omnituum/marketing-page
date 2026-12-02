@@ -9,6 +9,7 @@
     "build": "node scripts/check-claims.mjs && node scripts/check-brand.mjs && tsc -b && vite build",
     "preview": "vite preview",
     "check:claims": "node scripts/check-claims.mjs",
+    "check:claims:selftest": "node scripts/check-claims.selftest.mjs",
     "check:brand": "node scripts/check-brand.mjs",
     "check:brand:selftest": "node scripts/check-brand.selftest.mjs",
     "check:publication": "node scripts/check-publication.mjs",

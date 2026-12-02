@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import markUrl from '../brand/v1/logo/omnituum-mark-flat-dark.svg';
 
 export type SitePage = 'home' | 'security';
 
-/** Links resolve relative to the page, so the build works under any base path. */
+/** Cross-page links are relative to the page. Verified for root hosting only; other hosting is checked at release. */
 export function homeHref(page: SitePage, anchor: string) {
   return page === 'home' ? anchor : `../${anchor}`;
 }
@@ -17,6 +17,19 @@ export function homeHref(page: SitePage, anchor: string) {
  */
 export function OmniNavbar({ page }: { page: SitePage }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+
+  // Escape closes the open menu and returns focus to the button that opened it.
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setMobileMenuOpen(false);
+      menuButton.current?.focus();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [mobileMenuOpen]);
 
   const navLinks = [
     { label: 'The problem', href: homeHref(page, '#threats') },
@@ -56,6 +69,7 @@ export function OmniNavbar({ page }: { page: SitePage }) {
           </div>
 
           <button
+            ref={menuButton}
             type="button"
             className="md:hidden flex items-center justify-center min-w-touch min-h-touch text-fg"
             aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Mail } from 'lucide-react';
 import { CONTACT_EMAIL, EMAIL_NOTICE } from '../content/site';
 
@@ -8,15 +8,20 @@ import { CONTACT_EMAIL, EMAIL_NOTICE } from '../content/site';
  * Nothing is sent by the website itself.
  */
 export function ContactSection({ legacyAnchors = false }: { legacyAnchors?: boolean }) {
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const timer = useRef<number | undefined>(undefined);
 
+  // Success clears itself; a failure stays until the next attempt, so that it
+  // is not missed. Both are announced through the polite status region.
   const copy = async () => {
+    window.clearTimeout(timer.current);
     try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
       await navigator.clipboard.writeText(CONTACT_EMAIL);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setStatus('copied');
+      timer.current = window.setTimeout(() => setStatus('idle'), 2000);
     } catch {
-      setCopied(false);
+      setStatus('failed');
     }
   };
 
@@ -49,7 +54,7 @@ export function ContactSection({ legacyAnchors = false }: { legacyAnchors?: bool
             Copy address
           </button>
           <span role="status" aria-live="polite" className="ml-2 text-sm text-fg-secondary">
-            {copied ? 'Copied' : ''}
+            {status === 'copied' ? 'Copied' : status === 'failed' ? 'Could not copy. Select the address above to copy it.' : ''}
           </span>
         </p>
 
