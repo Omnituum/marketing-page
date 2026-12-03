@@ -94,6 +94,9 @@ control('path traversal in a manifest destination', 'FAIL', (r) => {
   writeProv(r, p);
 });
 
+control('introduce an unlisted font under public/fonts', 'FAIL', (r) => writeFileSync(join(r, 'public/fonts/inter/Inter-700.woff2'), 'x'));
+control('modify a vendored font', 'FAIL', (r) => { const f = join(r, 'public/fonts/inter/Inter-400.woff2'); writeFileSync(f, Buffer.concat([readFileSync(f), Buffer.from([0])])); });
+control('remove a font licence', 'FAIL', (r) => unlinkSync(join(r, 'public/fonts/inter/OFL.txt')));
 control('security page not on the light theme', 'FAIL', (r) => {
   const f = join(r, 'security/index.html');
   writeFileSync(f, readFileSync(f, 'utf8').replace('data-theme="light"', 'data-theme="dark"'));

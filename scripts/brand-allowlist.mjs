@@ -14,7 +14,7 @@
  * pinned brand revision. It does not authenticate the brand repository itself;
  * a change to this file must be reviewed like any other provenance change.
  */
-export const BRAND_REVISION = 'e6252afde44c26c87503cf2971ca57ced3c9d93e';
+export const BRAND_REVISION = '4b32f02adf9d4e1aa4becb5956aecb814e28b752';
 export const BRAND_RELEASE = '1.0.0-rc';
 export const ALLOWED_DERIVATIONS = Object.freeze(['none']);
 
@@ -32,5 +32,13 @@ export const ALLOWLIST = Object.freeze([
   { source: 'exports/web/apple-touch-icon.png', destination: 'public/apple-touch-icon.png', sha256: '3bc9976a2a510ebfd221253548816ba1d7a8943772588a8c8d5f96a7dd692ea9' },
   { source: 'exports/web/android-chrome-192.png', destination: 'public/android-chrome-192.png', sha256: 'a8181adbfa18c875df5c5a0d4898b94d9e910cd9663e20aab6e004c21f8872f8' },
   { source: 'exports/web/android-chrome-512.png', destination: 'public/android-chrome-512.png', sha256: '809a0f56ac839310c24bdc558fb2c591f232cf27c3e4ea8eb260a1686a7edf3c' },
-  { source: 'exports/social/omnituum-github-social-preview-1280x640.png', destination: 'public/omnituum-share-card.png', sha256: '0a1f96abb47ccc1f499dd0ddd597d642df0a8dc31455b0f1e5af111961a20e77' },
+  // Open Graph image (1200 x 630); replaces the 1280 x 640 GitHub social preview.
+  { source: 'exports/web/omnituum-og-image-1200x630.png', destination: 'public/omnituum-og-image-1200x630.png', sha256: '6894109b84ee62d01ec161044a78055ddad1203ab3aebee3f62a7713ba9e9cb6' },
+  // Web fonts: full-glyph static WOFF2 instances, each shipped beside its OFL 1.1 licence.
+  { source: 'exports/web/fonts/inter/Inter-400.woff2', destination: 'public/fonts/inter/Inter-400.woff2', sha256: 'bcbeebd42959db2525e77e128008ecd36ea2bdf7f53b3324a7d9fac4dac31fe9' },
+  { source: 'exports/web/fonts/inter/Inter-500.woff2', destination: 'public/fonts/inter/Inter-500.woff2', sha256: '12c34c2ef7655774c8110bef9ff5999766a1e17bfe811fe21598ebc416c13bc2' },
+  { source: 'exports/web/fonts/inter/Inter-600.woff2', destination: 'public/fonts/inter/Inter-600.woff2', sha256: '6ae68ea7873e9aaa2e25e88b20125b2b591325ef18ffef30813aba0faee0b6b6' },
+  { source: 'exports/web/fonts/inter/OFL.txt', destination: 'public/fonts/inter/OFL.txt', sha256: '5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57' },
+  { source: 'exports/web/fonts/jetbrains-mono/JetBrainsMono-400.woff2', destination: 'public/fonts/jetbrains-mono/JetBrainsMono-400.woff2', sha256: 'a37c4bed29b5e6457c6469ad19480356ea58d3caad4708581c51d4c3fc299081' },
+  { source: 'exports/web/fonts/jetbrains-mono/OFL.txt', destination: 'public/fonts/jetbrains-mono/OFL.txt', sha256: 'b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d' },
 ].map(Object.freeze));

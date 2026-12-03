@@ -8,6 +8,42 @@
 @import './brand/v1/styles/light.css';
 @import './brand/v1/styles/dark.css';
 
+/*
+ * Canonical web fonts, self-hosted from the brand package (public/fonts/, see
+ * src/brand/v1/PROVENANCE.json). Full-glyph static WOFF2 instances under SIL
+ * OFL 1.1; each family's OFL.txt ships beside its files. The token font stacks
+ * name 'Inter' and 'JetBrains Mono' first; until a file has loaded the stack's
+ * system fallback shows (font-display: swap). No font CDN, no preload.
+ */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/inter/Inter-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/inter/Inter-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/inter/Inter-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono/JetBrainsMono-400.woff2') format('woff2');
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

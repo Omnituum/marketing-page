@@ -110,6 +110,8 @@ const brandNamed = /^(favicon|apple-touch-icon|android-chrome|omnituum|og-image|
 for (const p of walk('public')) {
   const name = p.slice('public/'.length);
   if (brandNamed.test(name) && !listed.has(p)) fail(`brand-named file in public/ not in PROVENANCE.json: ${p}`);
+  // Every file under public/fonts/ is a vendored brand asset (fonts and their licences).
+  if (name.startsWith('fonts/') && !listed.has(p)) fail(`unlisted file under public/fonts/: ${p}`);
 }
 
 // ── 2. Tokens only ───────────────────────────────────────────────────────────

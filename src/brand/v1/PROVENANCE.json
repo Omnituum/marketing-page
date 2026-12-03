@@ -1,7 +1,7 @@
 {
   "schema": "omnituum-site-brand-provenance/1",
   "source_repository": "Omnituum-branding (private)",
-  "source_revision": "e6252afde44c26c87503cf2971ca57ced3c9d93e",
+  "source_revision": "4b32f02adf9d4e1aa4becb5956aecb814e28b752",
   "source_release": "1.0.0-rc",
   "note": "Copied byte-for-byte with `git show <revision>:<source_path>`. The trust anchor is scripts/brand-allowlist.mjs (pinned revision, allowed paths, reviewed sha256); scripts/check-brand.mjs verifies these files against it offline before every build. Fonts are not vendored: the brand package ships TTF sources only, and WOFF2 exports are requested from the brand lane.",
   "files": [
@@ -97,10 +97,52 @@
       "derivation": "none"
     },
     {
-      "source_path": "exports/social/omnituum-github-social-preview-1280x640.png",
-      "destination_path": "public/omnituum-share-card.png",
-      "sha256_source": "0a1f96abb47ccc1f499dd0ddd597d642df0a8dc31455b0f1e5af111961a20e77",
-      "sha256_destination": "0a1f96abb47ccc1f499dd0ddd597d642df0a8dc31455b0f1e5af111961a20e77",
+      "source_path": "exports/web/omnituum-og-image-1200x630.png",
+      "destination_path": "public/omnituum-og-image-1200x630.png",
+      "sha256_source": "6894109b84ee62d01ec161044a78055ddad1203ab3aebee3f62a7713ba9e9cb6",
+      "sha256_destination": "6894109b84ee62d01ec161044a78055ddad1203ab3aebee3f62a7713ba9e9cb6",
+      "derivation": "none"
+    },
+    {
+      "source_path": "exports/web/fonts/inter/Inter-400.woff2",
+      "destination_path": "public/fonts/inter/Inter-400.woff2",
+      "sha256_source": "bcbeebd42959db2525e77e128008ecd36ea2bdf7f53b3324a7d9fac4dac31fe9",
+      "sha256_destination": "bcbeebd42959db2525e77e128008ecd36ea2bdf7f53b3324a7d9fac4dac31fe9",
+      "derivation": "none"
+    },
+    {
+      "source_path": "exports/web/fonts/inter/Inter-500.woff2",
+      "destination_path": "public/fonts/inter/Inter-500.woff2",
+      "sha256_source": "12c34c2ef7655774c8110bef9ff5999766a1e17bfe811fe21598ebc416c13bc2",
+      "sha256_destination": "12c34c2ef7655774c8110bef9ff5999766a1e17bfe811fe21598ebc416c13bc2",
+      "derivation": "none"
+    },
+    {
+      "source_path": "exports/web/fonts/inter/Inter-600.woff2",
+      "destination_path": "public/fonts/inter/Inter-600.woff2",
+      "sha256_source": "6ae68ea7873e9aaa2e25e88b20125b2b591325ef18ffef30813aba0faee0b6b6",
+      "sha256_destination": "6ae68ea7873e9aaa2e25e88b20125b2b591325ef18ffef30813aba0faee0b6b6",
+      "derivation": "none"
+    },
+    {
+      "source_path": "exports/web/fonts/inter/OFL.txt",
+      "destination_path": "public/fonts/inter/OFL.txt",
+      "sha256_source": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+      "sha256_destination": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+      "derivation": "none"
+    },
+    {
+      "source_path": "exports/web/fonts/jetbrains-mono/JetBrainsMono-400.woff2",
+      "destination_path": "public/fonts/jetbrains-mono/JetBrainsMono-400.woff2",
+      "sha256_source": "a37c4bed29b5e6457c6469ad19480356ea58d3caad4708581c51d4c3fc299081",
+      "sha256_destination": "a37c4bed29b5e6457c6469ad19480356ea58d3caad4708581c51d4c3fc299081",
+      "derivation": "none"
+    },
+    {
+      "source_path": "exports/web/fonts/jetbrains-mono/OFL.txt",
+      "destination_path": "public/fonts/jetbrains-mono/OFL.txt",
+      "sha256_source": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+      "sha256_destination": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
       "derivation": "none"
     }
   ]
