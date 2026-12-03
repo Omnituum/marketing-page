@@ -93,6 +93,16 @@ control('missing not-FIPS-validated disclaimer', 'FAIL', (r) => {
   }
 });
 
+// Masking controls: a negation in a neighbouring sentence must not forgive a claim.
+const M = [
+  ['masked FIPS validation', inComponent('This is not the only option. Our library is FIPS-validated.')],
+  ['masked audit claim', inComponent('No setup is needed. The library has been independently audited.')],
+  ['masked certification', inComponent('We do not track you. Omnituum is certified for regulated workloads.')],
+  ['masked quantum guarantee', inComponent('There is no lock-in. Post-quantum secure messaging for every team.')],
+  ['masked across a page boundary sentence', inFile('security/index.html', '<p>Not every team needs this.</p><p>A FIPS certified implementation.</p>')],
+];
+for (const [name, m] of M) control(name, 'FAIL', m);
+
 // Allowed contexts: negated or limitation statements must still pass.
 const P = [
   ['negated FIPS validation', inComponent('Omnituum is not FIPS-validated.')],

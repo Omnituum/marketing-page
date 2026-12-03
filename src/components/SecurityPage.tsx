@@ -136,7 +136,7 @@ export default function SecurityPage() {
                 <tbody>
                   {algorithms.map((a) => (
                     <tr key={a.name} className="border-b border-line-decorative text-fg-secondary">
-                      <th scope="row" className="py-3 pr-4 omni-mono text-fg font-medium">{a.name}</th>
+                      <th scope="row" className="py-3 pr-4 omni-mono text-fg font-normal">{a.name}</th>
                       <td className="py-3 pr-4">{a.role}</td>
                       <td className="py-3 pr-4">{a.basis}</td>
                       <td className="py-3">{a.kind}</td>
@@ -185,7 +185,7 @@ export default function SecurityPage() {
                     {pkg.version ? ` · version ${pkg.version}` : ''}
                     {pkg.status === 'published' ? ' · pre-audit' : ''}
                   </p>
-                  <p className="mt-2 omni-mono text-sm font-semibold">
+                  <p className="mt-2 omni-mono text-sm">
                     {pkg.href ? (
                       <a href={pkg.href} target="_blank" rel="noopener noreferrer" className="text-link underline underline-offset-2 hover:text-accent-hover">
                         {pkg.name}

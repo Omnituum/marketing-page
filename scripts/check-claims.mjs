@@ -19,8 +19,10 @@
  *
  * What a lint cannot establish: whether a sentence is TRUE. It matches known
  * bad phrasings, and a negation anywhere in the surrounding window forgives a
- * match. Text inside images, paraphrases and new kinds of claims are not
- * caught. Evidence-based human review of every public sentence stays mandatory.
+ * match only when it sits in the same sentence as the match, so an unrelated
+ * "not" in a neighbouring sentence cannot hide a claim. Text inside images,
+ * paraphrases and new kinds of claims are not caught. Evidence-based human
+ * review of every public sentence stays mandatory.
  *
  * Prefer adding a NEGATION over an exemption, and never weaken a rule to make a
  * line pass. If the copy cannot be made true, the copy goes.
@@ -34,7 +36,27 @@ const ROOT = rootArg > 0 ? join(process.argv[rootArg + 1], '/') : new URL('..', 
 // Everything that ships or is shown publicly: both pages, their source, public
 // files, and the repository documents a visitor to the public repo reads.
 const SCAN = ['src', 'index.html', 'security', 'public', 'README.md', 'SECURITY.md', 'package.json'];
-const CONTEXT = 140;
+const CONTEXT = 140; // characters of context shown in a report
+
+/**
+ * The statement around a match. It ends at sentence punctuation followed by
+ * a space, a quote, a bracket or a tag, and at block-level closing tags, so a
+ * period inside HTML or a string literal also counts. The span is capped at
+ * 300 characters on each side.
+ */
+const STOP = /[.!?](?=[\s"'`<)\]]|$)|<\/(?:p|li|h[1-6]|td|th|dd|dt|div|section|caption|title)>|<br\s*\/?>/g;
+function sentenceAround(flat, start, end) {
+  const lo = Math.max(0, start - 300);
+  const before = flat.slice(lo, start);
+  const stops = [...before.matchAll(STOP)];
+  const last = stops[stops.length - 1];
+  const from = last ? lo + last.index + last[0].length : lo;
+  const tail = flat.slice(end, end + 300);
+  STOP.lastIndex = 0;
+  const next = STOP.exec(tail);
+  const to = next ? end + next.index + next[0].length : end + tail.length;
+  return flat.slice(from, to);
+}
 
 /** [pattern, why, negations] — a match is forgiven if a negation is nearby. */
 const BANNED = [
@@ -181,7 +203,8 @@ for (const file of files) {
     const global = new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g');
     for (const m of flat.matchAll(global)) {
       const ctx = flat.slice(Math.max(0, m.index - CONTEXT), m.index + m[0].length + CONTEXT);
-      if (negations.some((n) => n.test(ctx))) continue;
+      const sentence = sentenceAround(flat, m.index, m.index + m[0].length);
+      if (negations.some((n) => n.test(sentence))) continue;
       failures++;
       console.error(
         `${relative(ROOT, file)}:${lineAt(m.index)}\n    …${ctx.trim().slice(0, 120)}…\n    ↳ ${why}\n`,

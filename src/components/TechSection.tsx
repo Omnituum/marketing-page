@@ -88,7 +88,7 @@ export function TechSection() {
                   {pkg.version ? ` · version ${pkg.version}` : ''}
                   {pkg.status === 'published' ? ' · pre-audit' : ''}
                 </p>
-                <h4 className="text-fg font-mono text-sm font-semibold mb-3 break-words">
+                <h4 className="text-fg font-mono text-sm font-normal mb-3 break-words">
                   {pkg.href ? (
                     <a
                       href={pkg.href}
