@@ -127,10 +127,10 @@ export default function SecurityPage() {
                 <caption className="sr-only">Public-key algorithms implemented in pqc-shared 0.7.1</caption>
                 <thead>
                   <tr className="border-b border-line-decorative text-fg">
-                    <th scope="col" className="py-3 pr-4 font-semibold">Algorithm</th>
-                    <th scope="col" className="py-3 pr-4 font-semibold">Use</th>
-                    <th scope="col" className="py-3 pr-4 font-semibold">Specification</th>
-                    <th scope="col" className="py-3 font-semibold">Kind</th>
+                    <th scope="col" className="py-3 pr-4 font-normal">Algorithm</th>
+                    <th scope="col" className="py-3 pr-4 font-normal">Use</th>
+                    <th scope="col" className="py-3 pr-4 font-normal">Specification</th>
+                    <th scope="col" className="py-3 font-normal">Kind</th>
                   </tr>
                 </thead>
                 <tbody>
