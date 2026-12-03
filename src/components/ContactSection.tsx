@@ -4,8 +4,9 @@ import { CONTACT_EMAIL, EMAIL_NOTICE } from '../content/site';
 
 /*
  * General business inquiries: an ordinary mailto link with the address shown
- * as text. No form, no attachment, no third-party service and no analytics.
- * Nothing is sent by the website itself.
+ * as text. No form, no attachment and no third-party service in this section;
+ * it sends nothing itself. Site-wide visit measurement is Cloudflare Web
+ * Analytics, which Cloudflare adds to the served pages; it is not part of the build.
  */
 export function ContactSection({ legacyAnchors = false }: { legacyAnchors?: boolean }) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
@@ -60,8 +61,8 @@ export function ContactSection({ legacyAnchors = false }: { legacyAnchors?: bool
 
         <p className="text-fg max-w-xl mx-auto mt-6 leading-relaxed">{EMAIL_NOTICE}</p>
         <p className="text-fg-secondary text-sm max-w-xl mx-auto mt-4 leading-relaxed">
-          Messages to this address are ordinary email. The website application contains no inquiry
-          forms or analytics integration.
+          Messages to this address are ordinary email. The site has no inquiry forms. Visits are
+          measured with Cloudflare Web Analytics.
         </p>
       </div>
     </section>

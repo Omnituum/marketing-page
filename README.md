@@ -9,7 +9,7 @@ A static two-page site built with Vite:
 - `/`: the home page (problem, approach, technology, assurance summary, contact);
 - `/security/`: security and assurance.
 
-Inquiries go to an ordinary email address. The application contains no inquiry forms or analytics integration.
+Inquiries go to an ordinary email address. The site has no inquiry forms. Visits are measured with Cloudflare Web Analytics, which Cloudflare adds to the served pages; it is not part of the build.
 
 ## Getting Started
 
