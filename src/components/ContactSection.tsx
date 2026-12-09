@@ -1,12 +1,22 @@
 import { useRef, useState } from 'react';
 import { Mail } from 'lucide-react';
-import { CONTACT_EMAIL, EMAIL_NOTICE } from '../content/site';
+import {
+  CONTACT_EMAIL,
+  CONTACT_FORM_DELIVERY,
+  CONTACT_FORM_DISCLAIMER,
+  CONTACT_FORM_LEAD,
+  CONTACT_FORM_TITLE,
+  EMAIL_NOTICE,
+} from '../content/site';
+import { ContactForm } from './ContactForm';
 
 /*
- * General business inquiries: an ordinary mailto link with the address shown
- * as text. No form, no attachment and no third-party service in this section;
- * it sends nothing itself. Site-wide visit measurement is Cloudflare Web
- * Analytics, which Cloudflare adds to the served pages; it is not part of the build.
+ * Business inquiries: a plain contact form posting to this site's own
+ * /api/contact Pages Function, which forwards one ordinary email via
+ * Resend, plus the mailto path kept as the alternative. The form carries no
+ * encryption wording and is separate from Omnituum's cryptographic libraries.
+ * Site-wide visit measurement is Cloudflare Web Analytics, which Cloudflare
+ * adds to the served pages; it is not part of the build.
  */
 export function ContactSection({ legacyAnchors = false }: { legacyAnchors?: boolean }) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
@@ -38,9 +48,20 @@ export function ContactSection({ legacyAnchors = false }: { legacyAnchors?: bool
       )}
       <div className="omni-container omni-container-narrow text-center">
         <span className="omni-eyebrow">Contact</span>
-        <h2 className="omni-section-title">General business inquiries</h2>
+        <h2 className="omni-section-title">{CONTACT_FORM_TITLE}</h2>
 
-        <p className="mt-6">
+        <p className="text-fg max-w-xl mx-auto mt-6 leading-relaxed">{CONTACT_FORM_LEAD}</p>
+
+        <div className="max-w-xl mx-auto mt-8">
+          <ContactForm />
+        </div>
+
+        <p className="text-fg-secondary text-sm max-w-xl mx-auto mt-4 leading-relaxed">
+          {CONTACT_FORM_DISCLAIMER}
+        </p>
+
+        <h3 className="text-fg font-medium mt-12">Or write to us directly</h3>
+        <p className="mt-4">
           <a
             href={`mailto:${CONTACT_EMAIL}`}
             className="inline-flex items-center gap-2 omni-mono text-lg text-link underline underline-offset-4 hover:text-accent-hover break-all"
@@ -61,7 +82,7 @@ export function ContactSection({ legacyAnchors = false }: { legacyAnchors?: bool
 
         <p className="text-fg max-w-xl mx-auto mt-6 leading-relaxed">{EMAIL_NOTICE}</p>
         <p className="text-fg-secondary text-sm max-w-xl mx-auto mt-4 leading-relaxed">
-          Messages to this address are ordinary email. The site has no inquiry forms. Visits are
+          {CONTACT_FORM_DELIVERY} Messages to the address above are ordinary email. Visits are
           measured with Cloudflare Web Analytics.
         </p>
       </div>

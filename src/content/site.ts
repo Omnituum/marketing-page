@@ -10,6 +10,20 @@ export const CONTACT_EMAIL = 'contact@omnituum.com';
 export const EMAIL_NOTICE =
   'For general business inquiries only. Do not send confidential records, credentials, cryptographic keys, system configurations or sensitive technical inventories by email.';
 
+/*
+ * Contact-form copy, supplied and approved by the operator (December 2026).
+ * The form posts to this site's own /api/contact function, which forwards
+ * one ordinary email. No security, compliance or encryption claim may
+ * appear here.
+ */
+export const CONTACT_FORM_TITLE = 'Build cryptographic resilience.';
+export const CONTACT_FORM_LEAD =
+  'Connect with Omnituum to discuss post-quantum readiness, cryptographic infrastructure, enterprise integration and strategic partnerships.';
+export const CONTACT_FORM_DISCLAIMER =
+  'For general business inquiries. Please do not include confidential information or sensitive technical material.';
+export const CONTACT_FORM_DELIVERY =
+  "Submissions are forwarded to our inbox as ordinary email through Resend, an email delivery service; copies exist in the receiving mailbox and in the service's delivery records. This form is separate from Omnituum's cryptographic libraries and does not use them.";
+
 /** Date on which the npm versions below were read from the registry. */
 export const VERSIONS_READ = '2 December 2026';
 
